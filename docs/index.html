@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bfsi-foundry — Context Engineering for BFSI AI</title>
+<style>
+  :root {
+    --bg:      #ffffff;
+    --bg2:     #f8fafc;
+    --bg3:     #f1f5f9;
+    --border:  #e2e8f0;
+    --accent:  #1e40af;
+    --accent2: #1d4ed8;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --heading: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Calibri, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── header ── */
+  .page-header {
+    background: var(--accent);
+    padding: 3rem 3rem 2.5rem;
+  }
+  .page-header .label {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.65);
+    margin-bottom: .6rem;
+  }
+  .page-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: .7rem;
+  }
+  .page-header p {
+    color: rgba(255,255,255,.8);
+    max-width: 68ch;
+    font-size: 14.5px;
+  }
+  .header-links {
+    margin-top: 1.4rem;
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+  }
+  .header-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 6px;
+    padding: .35rem .9rem;
+    font-size: 13px;
+    color: rgba(255,255,255,.88);
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .header-link:hover { background: rgba(255,255,255,.22); color: #fff; }
+
+  /* ── thesis strip ── */
+  .thesis {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 1.4rem 3rem;
+  }
+  .thesis-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .thesis-item {
+    flex: 1;
+    min-width: 200px;
+  }
+  .thesis-item .ti-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: .3rem;
+  }
+  .thesis-item .ti-text {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── layout ── */
+  .wrapper { max-width: 1100px; margin: 0 auto; padding: 3rem 3rem 5rem; }
+
+  /* ── section ── */
+  section { margin-bottom: 3.5rem; }
+  section > h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .5rem;
+    margin-bottom: 1.6rem;
+  }
+
+  /* ── workbench cards ── */
+  .workbench-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1.2rem;
+  }
+  .wb-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .15s;
+  }
+  .wb-card:hover { box-shadow: 0 4px 16px rgba(30,64,175,.1); }
+  .wb-card-top {
+    background: var(--accent);
+    padding: 1.2rem 1.4rem .9rem;
+  }
+  .wb-card-top .wc-domain {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: rgba(255,255,255,.65);
+    margin-bottom: .3rem;
+  }
+  .wb-card-top .wc-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .wb-card-top .wc-period {
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    margin-top: .3rem;
+  }
+  .wb-card-body {
+    background: var(--bg);
+    padding: 1.1rem 1.4rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .wc-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+  .wc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1rem;
+  }
+  .wc-tag {
+    font-size: 11px;
+    padding: .15em .6em;
+    border-radius: 4px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .wb-reports {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding-top: .9rem;
+    border-top: 1px solid var(--border);
+  }
+  .wb-report-link {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 13px;
+    color: var(--accent2);
+    text-decoration: none;
+    padding: .3rem 0;
+  }
+  .wb-report-link:hover { color: var(--heading); }
+  .wb-report-link .rl-icon {
+    width: 20px;
+    height: 20px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .wb-report-link .rl-label { font-weight: 600; }
+  .wb-report-link .rl-desc  { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .wb-enter {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: .6rem 1rem;
+    border-radius: 0 0 9px 9px;
+    transition: background .15s;
+  }
+  .wb-enter:hover { background: var(--accent2); }
+
+  /* ── how it works ── */
+  .pipeline {
+    display: flex;
+    gap: 0;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .pipe-step {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1rem .9rem;
+    position: relative;
+  }
+  .pipe-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 1.1rem;
+    z-index: 1;
+  }
+  .pipe-step:first-child { border-radius: 8px 0 0 8px; }
+  .pipe-step:last-child  { border-radius: 0 8px 8px 0; }
+  .ps-num   { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .25rem; }
+  .ps-title { font-size: .85rem; font-weight: 600; color: var(--heading); margin-bottom: .25rem; }
+  .ps-desc  { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  /* ── domain table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 1rem 0; }
+  th {
+    background: var(--bg3);
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .07em;
+    padding: .6rem .9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: .65rem .9rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg2); }
+  td code {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    background: #eff6ff;
+    padding: .1em .4em;
+    border-radius: 3px;
+  }
+  .status-wave1 { font-size: 11px; font-weight: 600; padding: .15em .55em; border-radius: 4px; background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .status-planned { font-size: 11px; font-weight: 600; padding: .15em .55em; border-radius: 4px; background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="label">bfsi-foundry · github.com/inbravo/bfsi-foundry</div>
+  <h1>BFSI Foundry</h1>
+  <p>Domain knowledge → structured context → LLM reasoning → human workflow. Applied to BFSI: regulatory alignment, credit risk, liquidity, and beyond.</p>
+  <p style="margin-top:.7rem; color:rgba(255,255,255,.7); font-size:13.5px;">Each workbench encodes domain expertise as structured JSON, feeds it bilaterally to a local LLM (Ollama), captures human decisions in SQLite, and publishes governance-ready HTML reports — with no cloud dependency.</p>
+  <div class="header-links">
+    <a href="https://github.com/inbravo/bfsi-foundry" class="header-link">GitHub →</a>
+    <a href="https://github.com/inbravo/bfsi-foundry#readme" class="header-link">README</a>
+  </div>
+</header>
+
+<div class="thesis">
+  <div class="thesis-inner">
+    <div class="thesis-item">
+      <div class="ti-label">Context Engineering</div>
+      <div class="ti-text">Structured bilateral context — not RAG — feeds the LLM exactly what it needs for domain reasoning. The structure of the context determines the quality of the output.</div>
+    </div>
+    <div class="thesis-item">
+      <div class="ti-label">Human-in-the-Loop</div>
+      <div class="ti-text">LLM scores are starting points. Data steward decisions persist in SQLite with provenance — who agreed, when, with what note.</div>
+    </div>
+    <div class="thesis-item">
+      <div class="ti-label">Local LLM · No Cloud</div>
+      <div class="ti-text">Runs entirely on Ollama. Regulatory and banking data stays on-premises. Works on an M-series MacBook with 16 GB RAM.</div>
+    </div>
+    <div class="thesis-item">
+      <div class="ti-label">Governance-Ready Outputs</div>
+      <div class="ti-text">Formal baselines, DQ rule libraries, and gap remediation registers — not chatbot transcripts. Reusable across report cycles.</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+<!-- ── workbenches ── -->
+<section>
+  <h2>Workbenches</h2>
+  <div class="workbench-grid">
+
+    <!-- MDRM Alignment -->
+    <div class="wb-card">
+      <div class="wb-card-top">
+        <div class="wc-domain">Regulatory · US Banking</div>
+        <div class="wc-title">MDRM Alignment — RC-E Deposit Liabilities</div>
+        <div class="wc-period">Wave 1 · November 2026</div>
+      </div>
+      <div class="wb-card-body">
+        <p class="wc-desc">
+          MDRM → SoR gap analysis for FFIEC 031/041 Schedule RC-E. Covers 12 deposit fields
+          (RCON2200, RCFD2365, RCON0352 and others), 19 SoR fields across DDA / MMDA / CD platforms,
+          9 executable DQ rules, and a formal Baseline Data Model.
+        </p>
+        <div class="wc-tags">
+          <span class="wc-tag">MDRM</span>
+          <span class="wc-tag">Call Report RC-E</span>
+          <span class="wc-tag">Ollama / gemma4:12b</span>
+          <span class="wc-tag">SQLite</span>
+          <span class="wc-tag">DQ Rules</span>
+        </div>
+        <div class="wb-reports">
+          <a href="regulatory-mdrm-alignment-2026-11/index.html" class="wb-report-link">
+            <span class="rl-icon">↗</span>
+            <span class="rl-label">Domain Explainer</span>
+            <span class="rl-desc">Start here</span>
+          </a>
+          <a href="regulatory-mdrm-alignment-2026-11/gap-report.html" class="wb-report-link">
+            <span class="rl-icon">G</span>
+            <span class="rl-label">Gap Report</span>
+            <span class="rl-desc">12 fields · confidence scores</span>
+          </a>
+          <a href="regulatory-mdrm-alignment-2026-11/dq-violations.html" class="wb-report-link">
+            <span class="rl-icon">DQ</span>
+            <span class="rl-label">DQ Violations</span>
+            <span class="rl-desc">9 rules · regulatory citations</span>
+          </a>
+          <a href="regulatory-mdrm-alignment-2026-11/baseline-data-model.html" class="wb-report-link">
+            <span class="rl-icon">B</span>
+            <span class="rl-label">Baseline Data Model</span>
+            <span class="rl-desc">Governance-ready BDM</span>
+          </a>
+        </div>
+      </div>
+      <a href="regulatory-mdrm-alignment-2026-11/index.html" class="wb-enter">Open workbench →</a>
+    </div>
+
+    <!-- Placeholder for next workbench -->
+
+  </div>
+</section>
+
+<!-- ── how it works ── -->
+<section>
+  <h2>How it works</h2>
+  <p style="font-size:14px; color:var(--muted); margin-bottom:1.2rem;">
+    Every workbench follows the same five-step pipeline. Domain knowledge is encoded once; the pipeline can be re-run as MDRM definitions change or new SoR fields are added.
+  </p>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="ps-num">Step 1</div>
+      <div class="ps-title">assess.py</div>
+      <div class="ps-desc">LLM bilateral context assessment — MDRM field vs. SoR candidates. Gap type + confidence score per field.</div>
+    </div>
+    <div class="pipe-step">
+      <div class="ps-num">Step 2</div>
+      <div class="ps-title">steward.py</div>
+      <div class="ps-desc">Interactive CLI — data steward accepts, modifies, or defers. Confidence updates live. Decisions written to SQLite with provenance.</div>
+    </div>
+    <div class="pipe-step">
+      <div class="ps-num">Step 3</div>
+      <div class="ps-title">dq_rules.py</div>
+      <div class="ps-desc">Executable DQ rules derived from agreed alignment records. Run against sample data. Violations surfaced with regulatory citation.</div>
+    </div>
+    <div class="pipe-step">
+      <div class="ps-num">Step 4</div>
+      <div class="ps-title">baseline.py</div>
+      <div class="ps-desc">Formal Baseline Data Model generated from agreed records. MDRM field → SoR source → transform → agreed owner → confidence.</div>
+    </div>
+    <div class="pipe-step">
+      <div class="ps-num">Step 5</div>
+      <div class="ps-title">report.py</div>
+      <div class="ps-desc">Three governance-ready HTML reports written to <code>docs/[workbench]/</code>. Served here via GitHub Pages.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── domain coverage ── -->
+<section>
+  <h2>Domain roadmap</h2>
+  <table>
+    <thead>
+      <tr><th>Domain</th><th>Problem</th><th>Approach</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Regulatory reporting</strong></td>
+        <td>MDRM → SoR gap analysis — Call Report RC-E deposit liabilities</td>
+        <td>Bilateral context · LLM gap taxonomy · steward workflow · DQ rules · BDM</td>
+        <td><span class="status-wave1">Wave 1</span></td>
+      </tr>
+      <tr>
+        <td><strong>Credit risk</strong></td>
+        <td>IRB model data lineage — PD / LGD / EAD field alignment (BCBS 239)</td>
+        <td>TBD</td>
+        <td><span class="status-planned">Planned</span></td>
+      </tr>
+      <tr>
+        <td><strong>Liquidity risk</strong></td>
+        <td>LCR / NSFR field sourcing — BCBS 248 alignment</td>
+        <td>TBD</td>
+        <td><span class="status-planned">Planned</span></td>
+      </tr>
+      <tr>
+        <td><strong>AML / transaction monitoring</strong></td>
+        <td>Alert field sourcing — SoR alignment for transaction and party data</td>
+        <td>TBD</td>
+        <td><span class="status-planned">Planned</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</div><!-- /wrapper -->
+</body>
+</html>

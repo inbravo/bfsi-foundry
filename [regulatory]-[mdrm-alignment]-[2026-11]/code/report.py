@@ -2,13 +2,14 @@
 Phase 3 — HTML report generation.
 
 Reads alignment.db + data/dq_violations.json + data/baseline.json
-and writes three governance-ready HTML files to html/:
+and writes three governance-ready HTML files to docs/regulatory-mdrm-alignment-2026-11/
+at the repo root (served by GitHub Pages):
 
   gap-report.html          — MDRM alignment status (all records)
   dq-violations.html       — DQ violations with regulatory citations
   baseline-data-model.html — Formal BDM specification
 
-Light colour theme consistent with doc/mdrm-alignment.html.
+Light colour theme consistent with docs/regulatory-mdrm-alignment-2026-11/index.html.
 
 Usage:
     python code/report.py
@@ -37,7 +38,7 @@ from model import GapType, HumanStatus
 log = logging.getLogger("bfsi.regulatory.report")
 
 DB_PATH = ROOT / "alignment.db"
-HTML_DIR = ROOT / "doc"
+HTML_DIR = ROOT.parent / "docs" / "regulatory-mdrm-alignment-2026-11"
 MDRM_PATH = ROOT / "data" / "mdrm_rc_e.json"
 VIOLATIONS_PATH = ROOT / "data" / "dq_violations.json"
 BASELINE_PATH = ROOT / "data" / "baseline.json"
