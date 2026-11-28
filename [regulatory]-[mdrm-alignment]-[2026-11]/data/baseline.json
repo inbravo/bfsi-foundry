@@ -1,0 +1,479 @@
+[
+  {
+    "mdrm_code": "RCFD2365",
+    "mdrm_name": "Total brokered deposits",
+    "schedule": "RC-E Memorandum",
+    "field_type": "computed",
+    "gap_type": "CALCULATION",
+    "gap_description": "The calculation method for the MDRM 'Total brokered deposits' differs from the SoR fields as it requires a legal classification at the account level based on the definition of a deposit broker under 12 CFR 337.6(a)(2). The SoR fields only provide an origination channel flag, which does not necessarily indicate whether the deposit qualifies as a brokered deposit according to the regulatory definition.",
+    "transform_rule": "Computed field \u2014 apply formula specified in MDRM calculation attribute",
+    "boundary_note": "Exclude reciprocal deposits accepted by a well-capitalised institution under the primary purpose exception (PPE) per 12 CFR 337.6(c)(1)(ii), provided the exception has been properly documented. Listing service deposits placed by well-capitalised institutions may qualify for PPE. This field uses RCFD prefix \u2014 includes both domestic and foreign office deposits.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_brokered_channel",
+        "data_type": "VARCHAR(20)",
+        "unit": "Code",
+        "nullable": true
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_source_channel",
+        "data_type": "VARCHAR(20)",
+        "unit": "Code",
+        "nullable": true
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:05.389655",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON0349",
+    "mdrm_name": "Time deposits of less than $100,000",
+    "schedule": "RC-E",
+    "field_type": "computed",
+    "gap_type": "CALCULATION",
+    "gap_description": "The calculation method differs as MDRM RCON0349 requires summing `cd_eod_balance` where `cd_face_amount` is less than $100,000, while the SoR fields do not directly support this aggregation. The SoR stores individual balances and face amounts but does not aggregate them in a way that matches MDRM requirements.",
+    "transform_rule": "Computed field \u2014 apply formula specified in MDRM calculation attribute",
+    "boundary_note": "Same boundary conditions as RCON2604 \u2014 the face-amount threshold governs classification, not current balance. Excludes savings deposits, which have no maturity date.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_face_amount",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_denomination",
+        "data_type": "VARCHAR(10)",
+        "unit": "Code",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:26.528531",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON0352",
+    "mdrm_name": "Total savings deposits (nontransaction)",
+    "schedule": "RC-E",
+    "field_type": "lift",
+    "gap_type": "DEFINITION",
+    "gap_description": "The MDRM field RCON0352 specifically includes statement savings accounts and passbook savings accounts, while the SoR candidates focus on money market deposit accounts (MMDAs) without explicitly mentioning these additional account types. The SoR fields do not cover all the required savings deposit categories as defined by the MDRM.",
+    "transform_rule": "Definition gap \u2014 verify semantic alignment with business line before mapping",
+    "boundary_note": "Exclude time deposits. Exclude accounts that permit more than six convenient withdrawals per month via check, draft, or similar order payable to third parties \u2014 such accounts may be reclassified as transaction accounts. Retail sweep balances swept to savings are includable here.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_product_type",
+        "data_type": "VARCHAR(20)",
+        "unit": "Code",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_maturity_flag",
+        "data_type": "CHAR(1)",
+        "unit": "Flag",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:29.485322",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON2200",
+    "mdrm_name": "Total deposits in domestic offices",
+    "schedule": "RC-E",
+    "field_type": "derived",
+    "gap_type": "CALCULATION",
+    "gap_description": "The calculation of the MDRM Total deposits in domestic offices requires summing multiple components including non-accrued interest, while the SoR fields provide end-of-day balances that include accrued interest. The MDRM field excludes accrued but uncollected interest, whereas the SoR fields include it.",
+    "transform_rule": "Computed field \u2014 apply formula specified in MDRM calculation attribute",
+    "boundary_note": "Excludes accrued but uncollected interest on deposits. Excludes deposits booked in foreign offices. Reciprocal deposits must be evaluated for exclusion under FDIA Section 29 and 12 CFR Part 337.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": true
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:30.703915",
+    "confidence": 90,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON2210",
+    "mdrm_name": "Noninterest-bearing demand deposits",
+    "schedule": "RC-E",
+    "field_type": "lift",
+    "gap_type": "DEFINITION",
+    "gap_description": "The MDRM field 'Noninterest-bearing demand deposits' specifically excludes accounts with any residual interest rate, even if nominal, while the CoreBanking_DDA fields do not distinguish between zero-rate and nominally zero-rate accounts. The SoR fields include some accounts with a nominal interest rate of 0.001 due to a system migration rounding artefact.",
+    "transform_rule": "Definition gap \u2014 verify semantic alignment with business line before mapping",
+    "boundary_note": "Exclude interest credited but not yet paid. Exclude NOW accounts and other interest-bearing transaction accounts, which are reported in RCON3187. Exclude accounts with any residual interest rate, however nominal.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_account_type",
+        "data_type": "VARCHAR(10)",
+        "unit": "Code",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_interest_rate",
+        "data_type": "DECIMAL(8,6)",
+        "unit": "Decimal rate",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": true
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:32.295765",
+    "confidence": 95,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON2215",
+    "mdrm_name": "Total transaction accounts",
+    "schedule": "RC-E",
+    "field_type": "derived",
+    "gap_type": "CALCULATION",
+    "gap_description": "The calculation method for the MDRM 'Total transaction accounts' differs from the available SoR fields. The MDRM requires summing RCON2210 and RCON3187, which are not present in the SoR systems. The SoR provides only end-of-day balances and account types for demand deposit accounts.",
+    "transform_rule": "Computed field \u2014 apply formula specified in MDRM calculation attribute",
+    "boundary_note": "Excludes savings deposits, time deposits, and all nontransaction accounts. All accounts included here must permit third-party transfers.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_account_type",
+        "data_type": "VARCHAR(10)",
+        "unit": "Code",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:33.327996",
+    "confidence": 95,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON2604",
+    "mdrm_name": "Time deposits of $100,000 or more",
+    "schedule": "RC-E",
+    "field_type": "computed",
+    "gap_type": "CALCULATION",
+    "gap_description": "The MDRM requires summing `cd_eod_balance` where `cd_face_amount` is $100,000 or more, while the SoR field `cd_eod_balance` alone does not capture this requirement. The calculation needs to account for the face amount at opening, which is stored in `cd_face_amount`. Therefore, a transformation is necessary to align with MDRM requirements.",
+    "transform_rule": "Computed field \u2014 apply formula specified in MDRM calculation attribute",
+    "boundary_note": "The $100,000 threshold is based on the original deposit amount at account opening, not the current balance. Deposits that have been partially withdrawn below $100,000 remain in this category if originally opened at or above threshold. Excludes time deposits opened at less than $100,000 even if accrued interest has caused the balance to exceed the threshold.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_face_amount",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_denomination",
+        "data_type": "VARCHAR(10)",
+        "unit": "Code",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_accrued_interest",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:34.352373",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON3187",
+    "mdrm_name": "Interest-bearing transaction accounts",
+    "schedule": "RC-E",
+    "field_type": "lift",
+    "gap_type": "CALCULATION",
+    "gap_description": "The MDRM requires a direct sum of accounts classified as NOW, ATS, or IOLTA with positive interest rates, excluding specific account types like MMDAs and noninterest-bearing DDA. The SoR fields provide necessary data but require additional logic to apply the specific filters (e.g., account type, interest rate) mentioned in the MDRM definition.",
+    "transform_rule": "Computed field \u2014 apply formula specified in MDRM calculation attribute",
+    "boundary_note": "Exclude money market deposit accounts (MMDAs), which are reported in RCON0352. Exclude noninterest-bearing demand deposits reported in RCON2210. IOLTA accounts bearing interest to the bar foundation are includable.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_account_type",
+        "data_type": "VARCHAR(10)",
+        "unit": "Code",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_interest_rate",
+        "data_type": "DECIMAL(8,6)",
+        "unit": "Decimal rate",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:35.240531",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON3188",
+    "mdrm_name": "Total nontransaction accounts",
+    "schedule": "RC-E",
+    "field_type": "derived",
+    "gap_type": "DEFINITION",
+    "gap_description": "The MDRM field 'Total nontransaction accounts' includes both savings deposits and time deposits, while the SoR fields 'CoreBanking_MMDA.mmda_eod_balance' and 'CoreBanking_CD.cd_eod_balance' only cover money market deposit accounts, statement savings accounts, and certificate of deposit accounts respectively. There is no direct reference to time deposits in the SoR fields.",
+    "transform_rule": "Definition gap \u2014 verify semantic alignment with business line before mapping",
+    "boundary_note": "Excludes all transaction accounts. A savings account that permits more than six convenient withdrawals per month may need to be reclassified as a transaction account and would no longer be included here.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:36.462793",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCON3189",
+    "mdrm_name": "Total time deposits",
+    "schedule": "RC-E",
+    "field_type": "derived",
+    "gap_type": "COVERAGE",
+    "gap_description": "The candidate SoR fields 'cd_eod_balance' and 'cd_denomination' do not directly cover the total time deposits as defined in MDRM RCON3189, necessitating aggregation and filtering by maturity date and early withdrawal penalty to align with the MDRM field.",
+    "transform_rule": "Coverage gap \u2014 SoR population is incomplete; manual review or supplemental source required",
+    "boundary_note": "Excludes savings deposits and transaction accounts. All included accounts must have a fixed maturity date and an early withdrawal penalty.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_denomination",
+        "data_type": "VARCHAR(10)",
+        "unit": "Code",
+        "nullable": false
+      }
+    ],
+    "steward_note": "confidence is low",
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:06:55.478104",
+    "confidence": 70,
+    "status": "MODIFIED"
+  },
+  {
+    "mdrm_code": "RCON6835",
+    "mdrm_name": "Retail sweep deposits (transaction-to-savings)",
+    "schedule": "RC-E Memorandum",
+    "field_type": "computed",
+    "gap_type": "BOUNDARY",
+    "gap_description": "The MDRM field RCON6835 requires documented retail sweep arrangements with specific regulatory reclassification, whereas the CoreBanking_DDA.dda_sweep_arrangement field only indicates whether an account participates in a retail sweep program without specifying documentation or regulatory reclassification. Additionally, the CoreBanking_MMDA.mmda_eod_balance and mmda_product_type fields do not capture the transaction-to-savings classification necessary for MDRM reporting.",
+    "transform_rule": "Filter transformation \u2014 apply inclusion/exclusion conditions per MDRM boundary",
+    "boundary_note": "Only include sweep arrangements that result in regulatory reclassification from transaction to savings. Exclude institutional sweep programs and corporate cash management sweeps not structured as retail sweep arrangements. The arrangement must be documented and consistent with Regulation D treatment.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_sweep_arrangement",
+        "data_type": "CHAR(1)",
+        "unit": "Flag",
+        "nullable": true
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_eod_balance",
+        "data_type": "DECIMAL(18,2)",
+        "unit": "Full USD",
+        "nullable": false
+      },
+      {
+        "system": "CoreBanking_MMDA",
+        "field_name": "mmda_product_type",
+        "data_type": "VARCHAR(20)",
+        "unit": "Code",
+        "nullable": false
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:07:04.695849",
+    "confidence": 85,
+    "status": "AGREED"
+  },
+  {
+    "mdrm_code": "RCONB547",
+    "mdrm_name": "Total reciprocal deposits",
+    "schedule": "RC-E Memorandum",
+    "field_type": "computed",
+    "gap_type": "DEFINITION",
+    "gap_description": "The MDRM field 'Total reciprocal deposits' specifically refers to deposits from a network member institution through a deposit placement network, while the SoR fields 'dda_brokered_channel' and 'cd_source_channel' indicate whether an account was sourced through a broker or intermediary but do not directly capture the total amount of such deposits. Additionally, the MDRM field requires tracking for all reciprocal deposits regardless of capitalisation status, whereas the SoR fields have specific notes about historical accounts that may require manual review.",
+    "transform_rule": "Definition gap \u2014 verify semantic alignment with business line before mapping",
+    "boundary_note": "Reciprocal deposits accepted by a well-capitalised institution that meet the primary purpose exception under 12 CFR 337.6(c)(1)(ii) may be excluded from the brokered deposit definition in RCFD2365. Must be tracked separately to support PPE documentation requirements.",
+    "sor_sources": [
+      {
+        "system": "CoreBanking_DDA",
+        "field_name": "dda_brokered_channel",
+        "data_type": "VARCHAR(20)",
+        "unit": "Code",
+        "nullable": true
+      },
+      {
+        "system": "CoreBanking_CD",
+        "field_name": "cd_source_channel",
+        "data_type": "VARCHAR(20)",
+        "unit": "Code",
+        "nullable": true
+      }
+    ],
+    "steward_note": null,
+    "agreed_by": "inbravo",
+    "agreed_at": "2026-11-28T08:07:06.072252",
+    "confidence": 85,
+    "status": "AGREED"
+  }
+]

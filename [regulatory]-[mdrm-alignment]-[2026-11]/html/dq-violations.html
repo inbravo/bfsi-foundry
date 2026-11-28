@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DQ Violations — MDRM RC-E</title>
+<style>
+  :root {
+    --bg:      #ffffff;
+    --bg2:     #f8fafc;
+    --bg3:     #f1f5f9;
+    --border:  #e2e8f0;
+    --accent:  #1e40af;
+    --accent2: #1d4ed8;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --heading: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 1.6rem; color: var(--heading); font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 1.1rem; color: var(--accent); font-weight: 600;
+       margin: 32px 0 12px; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg3); color: var(--heading); font-weight: 600;
+       padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg2); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;
+           font-size: 11px; font-weight: 600; }
+  .gap-DEFINITION  { background:#fef9c3; color:#854d0e; }
+  .gap-CALCULATION { background:#fee2e2; color:#991b1b; }
+  .gap-BOUNDARY    { background:#dbeafe; color:#1d4ed8; }
+  .gap-COVERAGE    { background:#ede9fe; color:#5b21b6; }
+  .gap-RANGE       { background:#ffedd5; color:#9a3412; }
+  .gap-NO_GAP      { background:#dcfce7; color:#15803d; }
+  .status-AGREED   { background:#dcfce7; color:#15803d; }
+  .status-MODIFIED { background:#dbeafe; color:#1d4ed8; }
+  .status-OPEN     { background:#fef9c3; color:#854d0e; }
+  .status-DEFERRED { background:#f1f5f9; color:#64748b; }
+  .sev-HIGH   { background:#fee2e2; color:#991b1b; }
+  .sev-MEDIUM { background:#ffedd5; color:#9a3412; }
+  .sev-LOW    { background:#f1f5f9; color:#64748b; }
+  .conf { font-weight: 700; }
+  .conf-hi { color: #15803d; }
+  .conf-mid { color: #d97706; }
+  .conf-lo  { color: #dc2626; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+                  gap: 12px; margin-bottom: 28px; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+              padding: 14px 16px; }
+  .stat-box .num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .note { font-style: italic; color: var(--muted); font-size: 12px; }
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px;
+         font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; }
+  .callout { background: #eff6ff; border-left: 3px solid var(--accent);
+             padding: 10px 14px; border-radius: 4px; margin: 16px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>DQ Violations — MDRM RC-E</h1>
+<p class="meta">Phase 2 evaluation · 15 violations across 5 MDRM fields · 30 synthetic accounts</p>
+
+<div class="summary-grid">
+  <div class="stat-box"><div class="num">15</div><div class="lbl">Total violations</div></div>
+  <div class="stat-box"><div class="num">10</div><div class="lbl">HIGH severity</div></div>
+  <div class="stat-box"><div class="num">5</div><div class="lbl">MEDIUM severity</div></div>
+  <div class="stat-box"><div class="num">0</div><div class="lbl">LOW severity</div></div>
+  <div class="stat-box"><div class="num">5</div><div class="lbl">MDRM fields affected</div></div>
+</div>
+
+<div class="callout">
+  Violations are derived from agreed alignment records. Each rule cites the specific
+  MDRM boundary or calculation condition that the SoR field fails to satisfy.
+  Remediation actions should be agreed between the data steward and the responsible business line.
+</div>
+
+<h2>RCFD2365 — 5 violations</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Account</th><th>Rule</th><th>Field Tested</th>
+      <th>Actual Value</th><th>Expected</th><th>Severity</th><th>Regulatory Ref</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>DDA-0005</code></td>
+          <td><code>DQ-RCFD2365-001</code></td>
+          <td>dda_brokered_channel</td>
+          <td><code>null</code></td>
+          <td>DIRECT | BROKER | LISTING_SVC | RECIPROCAL | CUSTODY</td>
+          <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+          <td><span class="note">12 CFR Part 337, Subpart B — brokered deposit classification required for all accounts</span></td>
+        </tr>
+        <tr>
+          <td><code>DDA-0010</code></td>
+          <td><code>DQ-RCFD2365-001</code></td>
+          <td>dda_brokered_channel</td>
+          <td><code>null</code></td>
+          <td>DIRECT | BROKER | LISTING_SVC | RECIPROCAL | CUSTODY</td>
+          <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+          <td><span class="note">12 CFR Part 337, Subpart B — brokered deposit classification required for all accounts</span></td>
+        </tr>
+        <tr>
+          <td><code>DDA-0012</code></td>
+          <td><code>DQ-RCFD2365-001</code></td>
+          <td>dda_brokered_channel</td>
+          <td><code>null</code></td>
+          <td>DIRECT | BROKER | LISTING_SVC | RECIPROCAL | CUSTODY</td>
+          <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+          <td><span class="note">12 CFR Part 337, Subpart B — brokered deposit classification required for all accounts</span></td>
+        </tr>
+        <tr>
+          <td><code>CD-0004</code></td>
+          <td><code>DQ-RCFD2365-002</code></td>
+          <td>cd_source_channel</td>
+          <td><code>null</code></td>
+          <td>DIRECT | BROKER_DIRECT | LISTING_SERVICE | RECIPROCAL_NETWORK</td>
+          <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+          <td><span class="note">12 CFR Part 337, Subpart B</span></td>
+        </tr>
+        <tr>
+          <td><code>CD-0007</code></td>
+          <td><code>DQ-RCFD2365-002</code></td>
+          <td>cd_source_channel</td>
+          <td><code>null</code></td>
+          <td>DIRECT | BROKER_DIRECT | LISTING_SERVICE | RECIPROCAL_NETWORK</td>
+          <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+          <td><span class="note">12 CFR Part 337, Subpart B</span></td>
+        </tr></tbody>
+</table>
+<h2>RCON0352 — 3 violations</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Account</th><th>Rule</th><th>Field Tested</th>
+      <th>Actual Value</th><th>Expected</th><th>Severity</th><th>Regulatory Ref</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>MMDA-0004</code></td>
+          <td><code>DQ-RCON0352-001</code></td>
+          <td>mmda_maturity_flag</td>
+          <td><code>Y</code></td>
+          <td>N (savings deposits have no maturity date)</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RCON0352: 'These accounts do not have a specified maturity date'</span></td>
+        </tr>
+        <tr>
+          <td><code>MMDA-0002</code></td>
+          <td><code>DQ-RCON0352-002</code></td>
+          <td>mmda_monthly_withdrawals</td>
+          <td><code>8</code></td>
+          <td><= 6 per month</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">12 CFR Part 204 (Regulation D) and internal Reg-D monitoring policy</span></td>
+        </tr>
+        <tr>
+          <td><code>MMDA-0007</code></td>
+          <td><code>DQ-RCON0352-003</code></td>
+          <td>mmda_eod_balance</td>
+          <td><code>-1200.0</code></td>
+          <td>>= 0</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RC-E General Instructions: deposit balances are non-negative amounts</span></td>
+        </tr></tbody>
+</table>
+<h2>RCON2200 — 2 violations</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Account</th><th>Rule</th><th>Field Tested</th>
+      <th>Actual Value</th><th>Expected</th><th>Severity</th><th>Regulatory Ref</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>DDA-0009</code></td>
+          <td><code>DQ-RCON2200-001</code></td>
+          <td>dda_accrued_interest</td>
+          <td><code>null</code></td>
+          <td>non-null accrued_interest for interest-bearing DDA</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RC-E Instructions: 'Exclude accrued but uncollected interest on deposits'</span></td>
+        </tr>
+        <tr>
+          <td><code>DDA-0012</code></td>
+          <td><code>DQ-RCON2200-002</code></td>
+          <td>dda_office_type</td>
+          <td><code>FOREIGN</code></td>
+          <td>DOMESTIC</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RC-E: 'Exclude deposits booked in foreign offices'</span></td>
+        </tr></tbody>
+</table>
+<h2>RCON2210 — 4 violations</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Account</th><th>Rule</th><th>Field Tested</th>
+      <th>Actual Value</th><th>Expected</th><th>Severity</th><th>Regulatory Ref</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>DDA-0003</code></td>
+          <td><code>DQ-RCON2210-001</code></td>
+          <td>dda_interest_rate</td>
+          <td><code>0.001</code></td>
+          <td>0.0 (noninterest-bearing) or > 0.001 (interest-bearing)</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RCON2210 Boundary: 'Exclude accounts with any residual interest rate, however nominal'</span></td>
+        </tr>
+        <tr>
+          <td><code>DDA-0008</code></td>
+          <td><code>DQ-RCON2210-001</code></td>
+          <td>dda_interest_rate</td>
+          <td><code>0.001</code></td>
+          <td>0.0 (noninterest-bearing) or > 0.001 (interest-bearing)</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RCON2210 Boundary: 'Exclude accounts with any residual interest rate, however nominal'</span></td>
+        </tr>
+        <tr>
+          <td><code>DDA-0013</code></td>
+          <td><code>DQ-RCON2210-001</code></td>
+          <td>dda_interest_rate</td>
+          <td><code>0.001</code></td>
+          <td>0.0 (noninterest-bearing) or > 0.001 (interest-bearing)</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RCON2210 Boundary: 'Exclude accounts with any residual interest rate, however nominal'</span></td>
+        </tr>
+        <tr>
+          <td><code>DDA-0007</code></td>
+          <td><code>DQ-RCON2210-002</code></td>
+          <td>dda_eod_balance</td>
+          <td><code>-450.0</code></td>
+          <td>>= 0</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RC-E General Instructions: deposit balances are non-negative amounts</span></td>
+        </tr></tbody>
+</table>
+<h2>RCON2604 — 1 violation</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Account</th><th>Rule</th><th>Field Tested</th>
+      <th>Actual Value</th><th>Expected</th><th>Severity</th><th>Regulatory Ref</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>CD-0010</code></td>
+          <td><code>DQ-RCON2604-001</code></td>
+          <td>cd_denomination / cd_eod_balance</td>
+          <td><code>denomination=RETAIL, balance=200000.0</code></td>
+          <td>If denomination=RETAIL, stays in RCON0349 regardless of current balance</td>
+          <td><span class="badge sev-HIGH">HIGH</span></td>
+          <td><span class="note">MDRM RCON2604: 'threshold applies to original deposit amount at account opening'</span></td>
+        </tr></tbody>
+</table>
+<p class="meta" style="margin-top:48px;">Generated 2026-11-28 08:52 UTC · MDRM Alignment Workbench · Wave 1 RC-E</p>
+</div>
+</body>
+</html>

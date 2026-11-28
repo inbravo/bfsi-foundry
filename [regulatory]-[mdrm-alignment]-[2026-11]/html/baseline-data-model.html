@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baseline Data Model — MDRM RC-E</title>
+<style>
+  :root {
+    --bg:      #ffffff;
+    --bg2:     #f8fafc;
+    --bg3:     #f1f5f9;
+    --border:  #e2e8f0;
+    --accent:  #1e40af;
+    --accent2: #1d4ed8;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --heading: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 1.6rem; color: var(--heading); font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 1.1rem; color: var(--accent); font-weight: 600;
+       margin: 32px 0 12px; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg3); color: var(--heading); font-weight: 600;
+       padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg2); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;
+           font-size: 11px; font-weight: 600; }
+  .gap-DEFINITION  { background:#fef9c3; color:#854d0e; }
+  .gap-CALCULATION { background:#fee2e2; color:#991b1b; }
+  .gap-BOUNDARY    { background:#dbeafe; color:#1d4ed8; }
+  .gap-COVERAGE    { background:#ede9fe; color:#5b21b6; }
+  .gap-RANGE       { background:#ffedd5; color:#9a3412; }
+  .gap-NO_GAP      { background:#dcfce7; color:#15803d; }
+  .status-AGREED   { background:#dcfce7; color:#15803d; }
+  .status-MODIFIED { background:#dbeafe; color:#1d4ed8; }
+  .status-OPEN     { background:#fef9c3; color:#854d0e; }
+  .status-DEFERRED { background:#f1f5f9; color:#64748b; }
+  .sev-HIGH   { background:#fee2e2; color:#991b1b; }
+  .sev-MEDIUM { background:#ffedd5; color:#9a3412; }
+  .sev-LOW    { background:#f1f5f9; color:#64748b; }
+  .conf { font-weight: 700; }
+  .conf-hi { color: #15803d; }
+  .conf-mid { color: #d97706; }
+  .conf-lo  { color: #dc2626; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+                  gap: 12px; margin-bottom: 28px; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+              padding: 14px 16px; }
+  .stat-box .num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .note { font-style: italic; color: var(--muted); font-size: 12px; }
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px;
+         font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; }
+  .callout { background: #eff6ff; border-left: 3px solid var(--accent);
+             padding: 10px 14px; border-radius: 4px; margin: 16px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Baseline Data Model — MDRM RC-E</h1>
+<p class="meta">Formal mapping specification · 12 agreed fields · Schedule RC-E Deposit Liabilities</p>
+
+<div class="summary-grid">
+  <div class="stat-box"><div class="num">12</div><div class="lbl">Agreed mappings</div></div>
+  <div class="stat-box"><div class="num">11</div><div class="lbl">High confidence (≥80)</div></div>
+  <div class="stat-box"><div class="num">1</div><div class="lbl">Review recommended</div></div>
+</div>
+
+<div class="callout">
+  This specification is generated from steward-agreed alignment records.
+  Each row represents the authoritative mapping between an MDRM field and its System of Record source(s),
+  including the agreed transform rule and boundary conditions.
+  It serves as the reference design for the regulatory reporting data pipeline.
+</div>
+
+<h2>Field Mappings</h2>
+<table>
+  <thead>
+    <tr>
+      <th>MDRM Code</th><th>Field Name</th><th>Gap Type</th>
+      <th>SoR Source(s)</th><th>Transform Rule</th><th>Boundary Note</th>
+      <th>Confidence</th><th>Status / Agreed</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>RCFD2365</code></td>
+          <td>Total brokered deposits<br/>
+            <span class="note">RC-E Memorandum · computed</span>
+          </td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td><code>dda_brokered_channel</code> <span class="note">(CoreBanking_DDA)</span>, <code>cd_source_channel</code> <span class="note">(CoreBanking_CD)</span>, <code>mmda_eod_balance</code> <span class="note">(CoreBanking_MMDA)</span></td>
+          <td>Computed field — apply formula specified in MDRM calculation attribute</td>
+          <td><span class="note" style="font-size:11px">Exclude reciprocal deposits accepted by a well-capitalised institution under the primary purpose exception (PPE) per 12 …</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON0349</code></td>
+          <td>Time deposits of less than $100,000<br/>
+            <span class="note">RC-E · computed</span>
+          </td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td><code>cd_eod_balance</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_face_amount</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_denomination</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_accrued_interest</code> <span class="note">(CoreBanking_CD)</span></td>
+          <td>Computed field — apply formula specified in MDRM calculation attribute</td>
+          <td><span class="note" style="font-size:11px">Same boundary conditions as RCON2604 — the face-amount threshold governs classification, not current balance. Excludes s…</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON0352</code></td>
+          <td>Total savings deposits (nontransaction)<br/>
+            <span class="note">RC-E · lift</span>
+          </td>
+          <td><span class="badge gap-DEFINITION">DEFINITION</span></td>
+          <td><code>mmda_eod_balance</code> <span class="note">(CoreBanking_MMDA)</span>, <code>mmda_product_type</code> <span class="note">(CoreBanking_MMDA)</span>, <code>mmda_accrued_interest</code> <span class="note">(CoreBanking_MMDA)</span>, <code>mmda_maturity_flag</code> <span class="note">(CoreBanking_MMDA)</span></td>
+          <td>Definition gap — verify semantic alignment with business line before mapping</td>
+          <td><span class="note" style="font-size:11px">Exclude time deposits. Exclude accounts that permit more than six convenient withdrawals per month via check, draft, or …</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON2200</code></td>
+          <td>Total deposits in domestic offices<br/>
+            <span class="note">RC-E · derived</span>
+          </td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td><code>dda_eod_balance</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_accrued_interest</code> <span class="note">(CoreBanking_DDA)</span>, <code>mmda_eod_balance</code> <span class="note">(CoreBanking_MMDA)</span>, <code>mmda_accrued_interest</code> <span class="note">(CoreBanking_MMDA)</span>, <code>cd_eod_balance</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_accrued_interest</code> <span class="note">(CoreBanking_CD)</span></td>
+          <td>Computed field — apply formula specified in MDRM calculation attribute</td>
+          <td><span class="note" style="font-size:11px">Excludes accrued but uncollected interest on deposits. Excludes deposits booked in foreign offices. Reciprocal deposits …</span></td>
+          <td><span class="conf conf-hi">90</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON2210</code></td>
+          <td>Noninterest-bearing demand deposits<br/>
+            <span class="note">RC-E · lift</span>
+          </td>
+          <td><span class="badge gap-DEFINITION">DEFINITION</span></td>
+          <td><code>dda_eod_balance</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_account_type</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_interest_rate</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_accrued_interest</code> <span class="note">(CoreBanking_DDA)</span></td>
+          <td>Definition gap — verify semantic alignment with business line before mapping</td>
+          <td><span class="note" style="font-size:11px">Exclude interest credited but not yet paid. Exclude NOW accounts and other interest-bearing transaction accounts, which …</span></td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON2215</code></td>
+          <td>Total transaction accounts<br/>
+            <span class="note">RC-E · derived</span>
+          </td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td><code>dda_eod_balance</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_account_type</code> <span class="note">(CoreBanking_DDA)</span></td>
+          <td>Computed field — apply formula specified in MDRM calculation attribute</td>
+          <td><span class="note" style="font-size:11px">Excludes savings deposits, time deposits, and all nontransaction accounts. All accounts included here must permit third-…</span></td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON2604</code></td>
+          <td>Time deposits of $100,000 or more<br/>
+            <span class="note">RC-E · computed</span>
+          </td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td><code>cd_eod_balance</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_face_amount</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_denomination</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_accrued_interest</code> <span class="note">(CoreBanking_CD)</span></td>
+          <td>Computed field — apply formula specified in MDRM calculation attribute</td>
+          <td><span class="note" style="font-size:11px">The $100,000 threshold is based on the original deposit amount at account opening, not the current balance. Deposits tha…</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON3187</code></td>
+          <td>Interest-bearing transaction accounts<br/>
+            <span class="note">RC-E · lift</span>
+          </td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td><code>dda_eod_balance</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_account_type</code> <span class="note">(CoreBanking_DDA)</span>, <code>dda_interest_rate</code> <span class="note">(CoreBanking_DDA)</span></td>
+          <td>Computed field — apply formula specified in MDRM calculation attribute</td>
+          <td><span class="note" style="font-size:11px">Exclude money market deposit accounts (MMDAs), which are reported in RCON0352. Exclude noninterest-bearing demand deposi…</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON3188</code></td>
+          <td>Total nontransaction accounts<br/>
+            <span class="note">RC-E · derived</span>
+          </td>
+          <td><span class="badge gap-DEFINITION">DEFINITION</span></td>
+          <td><code>mmda_eod_balance</code> <span class="note">(CoreBanking_MMDA)</span>, <code>cd_eod_balance</code> <span class="note">(CoreBanking_CD)</span></td>
+          <td>Definition gap — verify semantic alignment with business line before mapping</td>
+          <td><span class="note" style="font-size:11px">Excludes all transaction accounts. A savings account that permits more than six convenient withdrawals per month may nee…</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON3189</code></td>
+          <td>Total time deposits<br/>
+            <span class="note">RC-E · derived</span>
+          </td>
+          <td><span class="badge gap-COVERAGE">COVERAGE</span></td>
+          <td><code>cd_eod_balance</code> <span class="note">(CoreBanking_CD)</span>, <code>cd_denomination</code> <span class="note">(CoreBanking_CD)</span></td>
+          <td>Coverage gap — SoR population is incomplete; manual review or supplemental source required<br/><span class="note">confidence is low</span></td>
+          <td><span class="note" style="font-size:11px">Excludes savings deposits and transaction accounts. All included accounts must have a fixed maturity date and an early w…</span></td>
+          <td><span class="conf conf-mid">70</span></td>
+          <td><span class="badge status-MODIFIED">MODIFIED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCON6835</code></td>
+          <td>Retail sweep deposits (transaction-to-savings)<br/>
+            <span class="note">RC-E Memorandum · computed</span>
+          </td>
+          <td><span class="badge gap-BOUNDARY">BOUNDARY</span></td>
+          <td><code>dda_sweep_arrangement</code> <span class="note">(CoreBanking_DDA)</span>, <code>mmda_eod_balance</code> <span class="note">(CoreBanking_MMDA)</span>, <code>mmda_product_type</code> <span class="note">(CoreBanking_MMDA)</span></td>
+          <td>Filter transformation — apply inclusion/exclusion conditions per MDRM boundary</td>
+          <td><span class="note" style="font-size:11px">Only include sweep arrangements that result in regulatory reclassification from transaction to savings. Exclude institut…</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr>
+        <tr>
+          <td><code>RCONB547</code></td>
+          <td>Total reciprocal deposits<br/>
+            <span class="note">RC-E Memorandum · computed</span>
+          </td>
+          <td><span class="badge gap-DEFINITION">DEFINITION</span></td>
+          <td><code>dda_brokered_channel</code> <span class="note">(CoreBanking_DDA)</span>, <code>cd_source_channel</code> <span class="note">(CoreBanking_CD)</span></td>
+          <td>Definition gap — verify semantic alignment with business line before mapping</td>
+          <td><span class="note" style="font-size:11px">Reciprocal deposits accepted by a well-capitalised institution that meet the primary purpose exception under 12 CFR 337.…</span></td>
+          <td><span class="conf conf-hi">85</span></td>
+          <td><span class="badge status-AGREED">AGREED</span><br/>
+            <span class="note">inbravo · 2026-11-28</span>
+          </td>
+        </tr></tbody>
+</table>
+<p class="meta" style="margin-top:48px;">Generated 2026-11-28 08:52 UTC · MDRM Alignment Workbench · Wave 1 RC-E</p>
+</div>
+</body>
+</html>

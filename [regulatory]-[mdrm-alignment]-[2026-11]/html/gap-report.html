@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDRM Gap Report — RC-E</title>
+<style>
+  :root {
+    --bg:      #ffffff;
+    --bg2:     #f8fafc;
+    --bg3:     #f1f5f9;
+    --border:  #e2e8f0;
+    --accent:  #1e40af;
+    --accent2: #1d4ed8;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --heading: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 1.6rem; color: var(--heading); font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 1.1rem; color: var(--accent); font-weight: 600;
+       margin: 32px 0 12px; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg3); color: var(--heading); font-weight: 600;
+       padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg2); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;
+           font-size: 11px; font-weight: 600; }
+  .gap-DEFINITION  { background:#fef9c3; color:#854d0e; }
+  .gap-CALCULATION { background:#fee2e2; color:#991b1b; }
+  .gap-BOUNDARY    { background:#dbeafe; color:#1d4ed8; }
+  .gap-COVERAGE    { background:#ede9fe; color:#5b21b6; }
+  .gap-RANGE       { background:#ffedd5; color:#9a3412; }
+  .gap-NO_GAP      { background:#dcfce7; color:#15803d; }
+  .status-AGREED   { background:#dcfce7; color:#15803d; }
+  .status-MODIFIED { background:#dbeafe; color:#1d4ed8; }
+  .status-OPEN     { background:#fef9c3; color:#854d0e; }
+  .status-DEFERRED { background:#f1f5f9; color:#64748b; }
+  .sev-HIGH   { background:#fee2e2; color:#991b1b; }
+  .sev-MEDIUM { background:#ffedd5; color:#9a3412; }
+  .sev-LOW    { background:#f1f5f9; color:#64748b; }
+  .conf { font-weight: 700; }
+  .conf-hi { color: #15803d; }
+  .conf-mid { color: #d97706; }
+  .conf-lo  { color: #dc2626; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+                  gap: 12px; margin-bottom: 28px; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+              padding: 14px 16px; }
+  .stat-box .num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .note { font-style: italic; color: var(--muted); font-size: 12px; }
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px;
+         font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; }
+  .callout { background: #eff6ff; border-left: 3px solid var(--accent);
+             padding: 10px 14px; border-radius: 4px; margin: 16px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>MDRM Alignment Gap Report</h1>
+<p class="meta">Schedule RC-E · Deposit Liabilities · Wave 1 · 12 fields assessed</p>
+
+<div class="summary-grid">
+  <div class="stat-box"><div class="num">12</div><div class="lbl">Fields assessed</div></div>
+  <div class="stat-box"><div class="num">12</div><div class="lbl">Steward agreed / modified</div></div>
+  <div class="stat-box"><div class="num">0</div><div class="lbl">Pending review</div></div>
+  <div class="stat-box"><div class="num">0</div><div class="lbl">Deferred</div></div>
+  <div class="stat-box"><div class="num">96</div><div class="lbl">Avg confidence</div></div>
+</div>
+
+<div class="callout">Gap distribution: <span class="badge gap-BOUNDARY">BOUNDARY: 4</span> · <span class="badge gap-CALCULATION">CALCULATION: 2</span> · <span class="badge gap-COVERAGE">COVERAGE: 1</span> · <span class="badge gap-DEFINITION">DEFINITION: 1</span> · <span class="badge gap-RANGE">RANGE: 4</span></div>
+
+<h2>Alignment Records</h2>
+<table>
+  <thead>
+    <tr>
+      <th>MDRM Code</th><th>Field Name</th><th>Gap Type</th>
+      <th>Gap Description</th><th>Confidence</th><th>Status</th><th>Steward Note</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+          <td><code>RCFD2365</code></td>
+          <td>Total brokered deposits</td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td>The MDRM requires a legal classification of deposits at the account level based on 12 CFR 337.6(a)(2), whereas the SoR fields only provide an origination channel flag. The SoR flags are insufficient because they do not differentiate between brokered status and those qualifying for the Primary Purpose Exception (PPE) as required by the MDRM's specific calculation logic.</td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON0349</code></td>
+          <td>Time deposits of less than $100,000</td>
+          <td><span class="badge gap-RANGE">RANGE</span></td>
+          <td>The MDRM field specifies a unit of 'Thousands USD', whereas the CoreBanking_CD system records values in 'Full USD'. A division by 1,000 is required to align the SoR balance with the regulatory reporting scale.</td>
+          <td><span class="conf conf-hi">100</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON0352</code></td>
+          <td>Total savings deposits (nontransaction)</td>
+          <td><span class="badge gap-RANGE">RANGE</span></td>
+          <td>The SoR field 'mmda_eod_balance' is reported in Full USD, while the MDRM field RCON0352 requires values in Thousands USD. A division by 1,000 transformation is required to align with the specified unit of measure.</td>
+          <td><span class="conf conf-hi">100</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON2200</code></td>
+          <td>Total deposits in domestic offices</td>
+          <td><span class="badge gap-BOUNDARY">BOUNDARY</span></td>
+          <td>The MDRM definition explicitly excludes 'accrued but uncollected interest on deposits' from the total balance. However, the CoreBanking_DDA and CoreBanking_MMDA systems provide ledger balances that include principal plus accrued interest without a mechanism to isolate the principal for reporting.</td>
+          <td><span class="conf conf-hi">100</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON2210</code></td>
+          <td>Noninterest-bearing demand deposits</td>
+          <td><span class="badge gap-BOUNDARY">BOUNDARY</span></td>
+          <td>The MDRM definition strictly excludes accounts with any residual interest rate, but the SoR 'dda_interest_rate' field contains legacy accounts with a 0.001 rate that are technically non-zero. Additionally, 'dda_eod_balance' includes accrued interest which must be excluded per the MDRM boundary requirements.</td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON2215</code></td>
+          <td>Total transaction accounts</td>
+          <td><span class="badge gap-DEFINITION">DEFINITION</span></td>
+          <td>The MDRM field RCON2215 requires an aggregate sum of both noninterest-bearing demand deposits and interest-bearing transaction accounts, whereas the SoR fields only provide individual account balances and type codes. The candidate fields do not represent a 'Total' derived amount or include the full scope of third-party transferable instruments required by the regulatory definition.</td>
+          <td><span class="conf conf-hi">100</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON2604</code></td>
+          <td>Time deposits of $100,000 or more</td>
+          <td><span class="badge gap-RANGE">RANGE</span></td>
+          <td>The MDRM field requires values in 'Thousands USD', whereas the CoreBanking_CD fields (cd_eod_balance, cd_face_amount) are provided in 'Full USD'. A transformation is required to divide the sum of balances by 1,000.</td>
+          <td><span class="conf conf-hi">100</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON3187</code></td>
+          <td>Interest-bearing transaction accounts</td>
+          <td><span class="badge gap-BOUNDARY">BOUNDARY</span></td>
+          <td>The MDRM definition requires excluding noninterest-bearing demand deposits, but the SoR system contains legacy accounts with a nominal rate of 0.001 that are functionally noninterest-bearing. These 47 accounts would be incorrectly included in the sum because they technically meet the 'interest_rate > 0' criteria despite being intended for exclusion.</td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON3188</code></td>
+          <td>Total nontransaction accounts</td>
+          <td><span class="badge gap-BOUNDARY">BOUNDARY</span></td>
+          <td>The SoR includes MMDA balances which may be classified as transaction accounts depending on withdrawal frequency, whereas the MDRM field explicitly excludes accounts permitting more than six convenient withdrawals per month. Additionally, the definition requires a sum of savings and time deposits, while the candidate fields lack clear exclusion logic for transaction-permissible attributes.</td>
+          <td><span class="conf conf-hi">90</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON3189</code></td>
+          <td>Total time deposits</td>
+          <td><span class="badge gap-RANGE">RANGE</span></td>
+          <td>The MDRM field specifies a unit of 'Thousands USD', whereas the SoR field 'cd_eod_balance' is provided in 'Full USD'. A transformation factor of 1,000 is required to align the denominations. Additionally, the MDRM requires an aggregation of all time deposits, while the current SoR fields are at the individual account level.</td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCON6835</code></td>
+          <td>Retail sweep deposits (transaction-to-savings)</td>
+          <td><span class="badge gap-CALCULATION">CALCULATION</span></td>
+          <td>The MDRM field is a computed amount representing the sum of balances specifically swept under documented retail sweep arrangements. The SoR provides only an indicator flag and end-of-day ledger balances, lacking the specific logic to isolate and aggregate only the component of the balance that was moved via an automated standing sweep.</td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><code>RCONB547</code></td>
+          <td>Total reciprocal deposits</td>
+          <td><span class="badge gap-COVERAGE">COVERAGE</span></td>
+          <td>The SoR fields provide categorical indicators (flags) rather than the monetary amounts required by the MDRM field. While they identify 'RECIPROCAL' channels, there is no direct source of truth for the aggregated 'Amount' in Thousands USD requested by RCONB547.</td>
+          <td><span class="conf conf-hi">95</span></td>
+          <td><span class="badge status-AGREED">AGREED</span></td>
+          <td></td>
+        </tr></tbody>
+</table>
+<p class="meta" style="margin-top:48px;">Generated 2026-11-28 08:52 UTC · MDRM Alignment Workbench · Wave 1 RC-E</p>
+</div>
+</body>
+</html>

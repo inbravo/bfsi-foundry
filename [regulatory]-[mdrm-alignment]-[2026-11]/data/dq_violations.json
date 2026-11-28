@@ -1,0 +1,152 @@
+[
+  {
+    "account_id": "DDA-0009",
+    "rule_id": "DQ-RCON2200-001",
+    "mdrm_code": "RCON2200",
+    "field_tested": "dda_accrued_interest",
+    "actual_value": "null",
+    "expected": "non-null accrued_interest for interest-bearing DDA",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RC-E Instructions: 'Exclude accrued but uncollected interest on deposits'"
+  },
+  {
+    "account_id": "DDA-0003",
+    "rule_id": "DQ-RCON2210-001",
+    "mdrm_code": "RCON2210",
+    "field_tested": "dda_interest_rate",
+    "actual_value": "0.001",
+    "expected": "0.0 (noninterest-bearing) or > 0.001 (interest-bearing)",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RCON2210 Boundary: 'Exclude accounts with any residual interest rate, however nominal'"
+  },
+  {
+    "account_id": "DDA-0008",
+    "rule_id": "DQ-RCON2210-001",
+    "mdrm_code": "RCON2210",
+    "field_tested": "dda_interest_rate",
+    "actual_value": "0.001",
+    "expected": "0.0 (noninterest-bearing) or > 0.001 (interest-bearing)",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RCON2210 Boundary: 'Exclude accounts with any residual interest rate, however nominal'"
+  },
+  {
+    "account_id": "DDA-0013",
+    "rule_id": "DQ-RCON2210-001",
+    "mdrm_code": "RCON2210",
+    "field_tested": "dda_interest_rate",
+    "actual_value": "0.001",
+    "expected": "0.0 (noninterest-bearing) or > 0.001 (interest-bearing)",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RCON2210 Boundary: 'Exclude accounts with any residual interest rate, however nominal'"
+  },
+  {
+    "account_id": "DDA-0007",
+    "rule_id": "DQ-RCON2210-002",
+    "mdrm_code": "RCON2210",
+    "field_tested": "dda_eod_balance",
+    "actual_value": "-450.0",
+    "expected": ">= 0",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RC-E General Instructions: deposit balances are non-negative amounts"
+  },
+  {
+    "account_id": "DDA-0005",
+    "rule_id": "DQ-RCFD2365-001",
+    "mdrm_code": "RCFD2365",
+    "field_tested": "dda_brokered_channel",
+    "actual_value": "null",
+    "expected": "DIRECT | BROKER | LISTING_SVC | RECIPROCAL | CUSTODY",
+    "severity": "MEDIUM",
+    "regulatory_ref": "12 CFR Part 337, Subpart B \u2014 brokered deposit classification required for all accounts"
+  },
+  {
+    "account_id": "DDA-0010",
+    "rule_id": "DQ-RCFD2365-001",
+    "mdrm_code": "RCFD2365",
+    "field_tested": "dda_brokered_channel",
+    "actual_value": "null",
+    "expected": "DIRECT | BROKER | LISTING_SVC | RECIPROCAL | CUSTODY",
+    "severity": "MEDIUM",
+    "regulatory_ref": "12 CFR Part 337, Subpart B \u2014 brokered deposit classification required for all accounts"
+  },
+  {
+    "account_id": "DDA-0012",
+    "rule_id": "DQ-RCFD2365-001",
+    "mdrm_code": "RCFD2365",
+    "field_tested": "dda_brokered_channel",
+    "actual_value": "null",
+    "expected": "DIRECT | BROKER | LISTING_SVC | RECIPROCAL | CUSTODY",
+    "severity": "MEDIUM",
+    "regulatory_ref": "12 CFR Part 337, Subpart B \u2014 brokered deposit classification required for all accounts"
+  },
+  {
+    "account_id": "CD-0004",
+    "rule_id": "DQ-RCFD2365-002",
+    "mdrm_code": "RCFD2365",
+    "field_tested": "cd_source_channel",
+    "actual_value": "null",
+    "expected": "DIRECT | BROKER_DIRECT | LISTING_SERVICE | RECIPROCAL_NETWORK",
+    "severity": "MEDIUM",
+    "regulatory_ref": "12 CFR Part 337, Subpart B"
+  },
+  {
+    "account_id": "CD-0007",
+    "rule_id": "DQ-RCFD2365-002",
+    "mdrm_code": "RCFD2365",
+    "field_tested": "cd_source_channel",
+    "actual_value": "null",
+    "expected": "DIRECT | BROKER_DIRECT | LISTING_SERVICE | RECIPROCAL_NETWORK",
+    "severity": "MEDIUM",
+    "regulatory_ref": "12 CFR Part 337, Subpart B"
+  },
+  {
+    "account_id": "MMDA-0004",
+    "rule_id": "DQ-RCON0352-001",
+    "mdrm_code": "RCON0352",
+    "field_tested": "mmda_maturity_flag",
+    "actual_value": "Y",
+    "expected": "N (savings deposits have no maturity date)",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RCON0352: 'These accounts do not have a specified maturity date'"
+  },
+  {
+    "account_id": "MMDA-0002",
+    "rule_id": "DQ-RCON0352-002",
+    "mdrm_code": "RCON0352",
+    "field_tested": "mmda_monthly_withdrawals",
+    "actual_value": "8",
+    "expected": "<= 6 per month",
+    "severity": "HIGH",
+    "regulatory_ref": "12 CFR Part 204 (Regulation D) and internal Reg-D monitoring policy"
+  },
+  {
+    "account_id": "MMDA-0007",
+    "rule_id": "DQ-RCON0352-003",
+    "mdrm_code": "RCON0352",
+    "field_tested": "mmda_eod_balance",
+    "actual_value": "-1200.0",
+    "expected": ">= 0",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RC-E General Instructions: deposit balances are non-negative amounts"
+  },
+  {
+    "account_id": "DDA-0012",
+    "rule_id": "DQ-RCON2200-002",
+    "mdrm_code": "RCON2200",
+    "field_tested": "dda_office_type",
+    "actual_value": "FOREIGN",
+    "expected": "DOMESTIC",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RC-E: 'Exclude deposits booked in foreign offices'"
+  },
+  {
+    "account_id": "CD-0010",
+    "rule_id": "DQ-RCON2604-001",
+    "mdrm_code": "RCON2604",
+    "field_tested": "cd_denomination / cd_eod_balance",
+    "actual_value": "denomination=RETAIL, balance=200000.0",
+    "expected": "If denomination=RETAIL, stays in RCON0349 regardless of current balance",
+    "severity": "HIGH",
+    "regulatory_ref": "MDRM RCON2604: 'threshold applies to original deposit amount at account opening'"
+  }
+]

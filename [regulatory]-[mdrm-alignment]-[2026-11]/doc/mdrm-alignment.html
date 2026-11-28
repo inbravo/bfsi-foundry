@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDRM Alignment — Regulatory Data Readiness for US Banking Reports</title>
+<style>
+  :root {
+    --bg:      #ffffff;
+    --bg2:     #f8fafc;
+    --bg3:     #f1f5f9;
+    --border:  #e2e8f0;
+    --accent:  #1e40af;
+    --accent2: #1d4ed8;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --heading: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Calibri, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── header ── */
+  .page-header {
+    background: var(--bg2);
+    border-bottom: 2px solid var(--accent);
+    padding: 2.5rem 3rem 2rem;
+  }
+  .page-header .label {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .5rem;
+  }
+  .page-header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--heading);
+    line-height: 1.2;
+    margin-bottom: .6rem;
+  }
+  .page-header p {
+    color: var(--muted);
+    max-width: 70ch;
+    font-size: 14px;
+  }
+
+  /* ── layout ── */
+  .wrapper { max-width: 1100px; margin: 0 auto; padding: 2.5rem 3rem 4rem; }
+
+  /* ── section ── */
+  section { margin-bottom: 3rem; }
+  section h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .5rem;
+    margin-bottom: 1.4rem;
+  }
+  section h3 {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 1.4rem 0 .6rem;
+  }
+  p { margin-bottom: .9rem; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── callout ── */
+  .callout {
+    background: #eff6ff;
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1.2rem 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--heading); }
+
+  /* ── two-col ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.2rem 0; }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+  }
+  .card .card-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: .4rem;
+  }
+  .card .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: .6rem;
+  }
+  .card ul { padding-left: 1.1rem; }
+  .card li { margin-bottom: .3rem; font-size: 13.5px; }
+
+  /* ── gap badge ── */
+  .gap {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: .15em .6em;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .gap.def  { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .gap.calc { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .gap.bnd  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  .gap.cov  { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+  .gap.rng  { background: #e0f2fe; color: #0c4a6e; border: 1px solid #bae6fd; }
+  .gap.none { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+
+  /* ── field comparison ── */
+  .field-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: .8rem;
+    align-items: start;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+  }
+  .fc-side { }
+  .fc-side .fc-src {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: .3rem;
+  }
+  .fc-side .fc-code {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: .2rem;
+  }
+  .fc-side .fc-name {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: .5rem;
+  }
+  .fc-side .fc-row {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: .2rem;
+  }
+  .fc-side .fc-row strong { color: var(--text); }
+  .fc-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+    gap: .4rem;
+  }
+  .fc-arrow { color: #cbd5e1; font-size: 1.4rem; }
+  .fc-verdict {
+    font-size: 11px;
+    text-align: center;
+    color: var(--muted);
+    margin-top: .4rem;
+  }
+  .confidence-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    font-size: 12px;
+    margin-top: .5rem;
+  }
+  .confidence-pill .c-before { color: #94a3b8; text-decoration: line-through; }
+  .confidence-pill .c-after  { color: #15803d; font-weight: 600; }
+  .confidence-pill .c-arrow  { color: var(--accent); }
+
+  /* ── table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 1rem 0;
+  }
+  th {
+    background: var(--bg3);
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .07em;
+    padding: .6rem .9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: .65rem .9rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg2); }
+  td code {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    background: #eff6ff;
+    padding: .1em .4em;
+    border-radius: 3px;
+  }
+
+  /* ── phase flow ── */
+  .phase-flow {
+    display: flex;
+    gap: 0;
+    margin: 1.4rem 0;
+  }
+  .phase-block {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.1rem 1rem;
+    position: relative;
+  }
+  .phase-block:not(:last-child):after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 1.2rem;
+    z-index: 1;
+  }
+  .phase-block:first-child { border-radius: 8px 0 0 8px; }
+  .phase-block:last-child  { border-radius: 0 8px 8px 0; }
+  .phase-num {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--accent);
+    margin-bottom: .3rem;
+  }
+  .phase-title {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: .4rem;
+  }
+  .phase-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── code block ── */
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: #334155;
+    overflow-x: auto;
+    margin: .8rem 0;
+    line-height: 1.6;
+  }
+  pre .comment { color: #94a3b8; }
+  pre .cmd     { color: #15803d; font-weight: 600; }
+
+  /* ── field type badge ── */
+  .ftype {
+    display: inline-block;
+    font-size: 11px;
+    padding: .1em .55em;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .ftype.lift     { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .ftype.computed { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .ftype.derived  { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+
+  /* ── outcome box ── */
+  .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+  .outcome-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 0 0 8px 8px;
+    padding: 1.1rem 1rem;
+  }
+  .outcome-card .oc-title {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: .5rem;
+  }
+  .outcome-card .oc-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="label">bfsi-foundry · regulatory · mdrm-alignment · 2026-11</div>
+  <h1>MDRM Alignment<br>Regulatory Data Readiness for US Banking Reports</h1>
+  <p>Context engineering for regulatory data alignment — structured MDRM metadata, LLM bilateral reasoning, human stewardship workflow, and executable data quality rules.</p>
+</header>
+
+<div class="wrapper">
+
+<!-- ── 1. REGULATORY REPORTING CONTEXT ── -->
+<section>
+  <h2>1. Regulatory Reporting Context</h2>
+
+  <p>US banks file regulatory reports — the Call Report (FFIEC 031/041), FR Y-9C, DFAST, and others — on a quarterly basis to the Fed, FDIC, and OCC. Every field in every report is precisely defined by the <strong>MDRM (Micro Data Reference Manual)</strong>, maintained by the Federal Reserve. MDRM is the authoritative vocabulary: each field has a unique 8-character code, a regulatory definition, a calculation formula, boundary conditions, valid value ranges, and a reporting unit.</p>
+
+  <p>These reports are filed at the field level. RCON2200 must equal the sum of RCON2210, RCON3187, RCON0352, and RCON2604. Cross-schedule reconciliation rules are enforced. A field that fails a boundary condition triggers a regulatory comment and potentially a material weakness finding.</p>
+
+  <div class="callout">
+    <strong>MDRM code anatomy:</strong> Series prefix (4 chars) + item number (4 chars). <code>RCON</code> = domestic offices consolidated. <code>RCFD</code> = fully consolidated (domestic + foreign). Example: <code>RCON2200</code> = total deposits in domestic offices. Codes are stable across report cycles; definitions can be revised quarterly.
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">Report</div>
+      <div class="card-title">FFIEC 031/041 — Call Report</div>
+      <ul>
+        <li>Filed quarterly by all FDIC-insured banks</li>
+        <li>Schedule RC-E covers deposit liabilities</li>
+        <li>RC-E feeds the balance sheet (Schedule RC)</li>
+        <li>Reconciliation to RC is mandatory</li>
+        <li>Both domestic-only (041) and domestic + foreign (031) variants</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label">System of Record</div>
+      <div class="card-title">Core Banking / Sub-General Ledger</div>
+      <ul>
+        <li>DDA system: demand deposit accounts</li>
+        <li>Savings/MMDA platform: money market deposit accounts</li>
+        <li>CD platform: certificates of deposit and time deposits</li>
+        <li>Field names are vendor-defined, not regulator-defined</li>
+        <li>Definitions live in engineering docs, not data dictionaries</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── 2. THE PROBLEM: VOCABULARY GAP ── -->
+<section>
+  <h2>2. The Problem — The Vocabulary Gap</h2>
+
+  <p>MDRM defines deposits from a regulatory vantage point. Core banking systems define them from an operational vantage point. The same underlying fact — a customer's deposit balance — is described differently by two communities that have never formally agreed on terms.</p>
+
+  <p>The gap is not random. It follows predictable patterns across four dimensions:</p>
+
+  <table>
+    <thead>
+      <tr><th>Gap Type</th><th>What it means</th><th>RC-E example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="gap def">Definition</span></td>
+        <td>Same concept, different vocabulary or scope boundary</td>
+        <td><code>RCON3187</code> "interest-bearing transaction accounts" vs SoR "NOW / ATS accounts"</td>
+      </tr>
+      <tr>
+        <td><span class="gap calc">Calculation</span></td>
+        <td>Different formula, aggregation rule, or timing convention</td>
+        <td><code>RCON2200</code> requires end-of-period principal balance; SoR may store daily average balance</td>
+      </tr>
+      <tr>
+        <td><span class="gap bnd">Boundary</span></td>
+        <td>MDRM has regulatory inclusion/exclusion rules absent from SoR</td>
+        <td><code>RCON2200</code> explicitly excludes accrued but uncollected interest; SoR ledger balance typically includes it</td>
+      </tr>
+      <tr>
+        <td><span class="gap cov">Coverage</span></td>
+        <td>SoR field does not exist or is too broad to satisfy MDRM's scope</td>
+        <td><code>RCFD2365</code> total brokered deposits requires a "brokered" flag per FDI Act §29; most SoR systems have no such field</td>
+      </tr>
+      <tr>
+        <td><span class="gap rng">Range</span></td>
+        <td>Unit mismatch, scale difference, or sign convention</td>
+        <td>MDRM reports in thousands USD; SoR stores full dollar amounts. MDRM range is non-negative; SoR may allow credit balances</td>
+      </tr>
+      <tr>
+        <td><span class="gap none">No Gap</span></td>
+        <td>SoR field aligns directly with MDRM field — AS IS lift</td>
+        <td><code>RCON9999</code> report date = SoR <code>as_of_date</code> — identical concept, identical unit</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Why gaps persist across report cycles</h3>
+  <p>The alignment exercise is performed manually, by a data steward, under time pressure during the reporting cycle. Decisions are captured in emails, spreadsheets, or not at all. The next quarter, a new analyst re-discovers the same gap. There is no persistent, versioned, governed record of what was agreed and why. The institutional memory leaves with the person.</p>
+
+  <div class="callout">
+    <strong>Consequence:</strong> Banks spend 60–70% of the reporting cycle on data sourcing and reconciliation — activities that should be settled infrastructure, not repeating work. Gaps found after the report is filed require restatements. Gaps found during examination trigger supervisory findings.
+  </div>
+</section>
+
+<!-- ── 3. FIELD TYPES: LIFT VS COMPUTED ── -->
+<section>
+  <h2>3. MDRM Field Types — Lift, Computed, Derived</h2>
+
+  <p>Not all MDRM fields are equal. Before performing a gap analysis, each MDRM field must be classified by how it relates to the SoR:</p>
+
+  <table>
+    <thead>
+      <tr><th>Type</th><th>Definition</th><th>Gap analysis approach</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="ftype lift">AS IS Lift</span></td>
+        <td>MDRM field maps directly to a SoR field with no transformation. Same concept, same unit, same timing.</td>
+        <td>Verify definition alignment only. Any gap here is a naming or documentation gap, not a structural one.</td>
+      </tr>
+      <tr>
+        <td><span class="ftype computed">Computed</span></td>
+        <td>MDRM field is derived by aggregating or transforming one or more SoR fields. Formula is specified in MDRM.</td>
+        <td>Verify that all component SoR fields exist, that the formula is implementable, and that boundary conditions (exclusions, netting rules) are captured.</td>
+      </tr>
+      <tr>
+        <td><span class="ftype derived">Derived</span></td>
+        <td>MDRM field is a sum or balance of other MDRM fields. No direct SoR source; value must reconcile with its components.</td>
+        <td>Verify that all component MDRM fields are themselves aligned. A gap in a component propagates upward to the derived field.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Practical example:</strong> <code>RCON2200</code> (total deposits) is a <span class="ftype computed">computed</span> field — it is the sum of transaction accounts, savings deposits, and time deposits, each with specific exclusions. <code>RCON2210</code> (noninterest-bearing demand deposits) is an <span class="ftype lift">AS IS lift</span> candidate — if the SoR correctly flags and balances DDA accounts, the mapping is direct. A gap in RCON2210 propagates into RCON2200.
+  </div>
+</section>
+
+<!-- ── 4. FIELD COMPARISON EXAMPLES ── -->
+<section>
+  <h2>4. Gap Analysis — Field Comparison Examples</h2>
+
+  <h3>Example 1 — RCON2200: Total Deposits in Domestic Offices</h3>
+  <div class="field-compare">
+    <div class="fc-side">
+      <div class="fc-src">MDRM · RC-E · FFIEC 031/041</div>
+      <div class="fc-code">RCON2200</div>
+      <div class="fc-name">Total deposits in domestic offices</div>
+      <div class="fc-row"><strong>Type:</strong> <span class="ftype computed">Computed</span></div>
+      <div class="fc-row"><strong>Calculation:</strong> Sum of RC-E items 1–7, domestic offices column</div>
+      <div class="fc-row"><strong>Boundary:</strong> Excludes accrued but uncollected interest. Excludes deposits of foreign offices. Reciprocal deposits excluded per FDIA §29.</div>
+      <div class="fc-row"><strong>Range:</strong> Non-negative integer, thousands USD</div>
+      <div class="fc-row"><strong>Report date:</strong> End-of-period balance</div>
+    </div>
+    <div class="fc-mid">
+      <div class="fc-arrow">⇄</div>
+      <span class="gap bnd">Boundary</span>
+      <span class="gap rng">Range</span>
+      <div class="confidence-pill">
+        <span class="c-before">68</span>
+        <span class="c-arrow">→</span>
+        <span class="c-after">87</span>
+      </div>
+      <div class="fc-verdict">after steward note</div>
+    </div>
+    <div class="fc-side">
+      <div class="fc-src">System of Record · CoreBanking_DDA</div>
+      <div class="fc-code">dda_eod_balance + mmda_eod_balance + cd_eod_balance</div>
+      <div class="fc-name">End-of-day ledger balances (DDA + MMDA + CD)</div>
+      <div class="fc-row"><strong>Type:</strong> Ledger balance per accounting sub-system</div>
+      <div class="fc-row"><strong>Includes:</strong> Principal + accrued interest (accounting policy)</div>
+      <div class="fc-row"><strong>Coverage:</strong> No reciprocal deposit flag; no foreign office segregation</div>
+      <div class="fc-row"><strong>Unit:</strong> Full USD (not thousands)</div>
+      <div class="fc-row"><strong>Update:</strong> Daily end-of-business</div>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Steward note (after review):</strong> "Confirmed — our DDA ledger balance includes accrued interest per accounting policy. This is a known BOUNDARY gap. Transform required: subtract accrued_interest_balance before aggregation. RANGE gap also confirmed — divide by 1,000 for MDRM unit. Reciprocal deposit flag does not exist in SoR; manual identification process in place per last examination."
+    <br><br>Confidence updated from <strong>68 → 87</strong> after steward note re-assessed by LLM.
+  </div>
+
+  <h3>Example 2 — RCFD2365: Total Brokered Deposits</h3>
+  <div class="field-compare">
+    <div class="fc-side">
+      <div class="fc-src">MDRM · RC-E Memorandum · FFIEC 031</div>
+      <div class="fc-code">RCFD2365</div>
+      <div class="fc-name">Total brokered deposits</div>
+      <div class="fc-row"><strong>Type:</strong> <span class="ftype computed">Computed</span></div>
+      <div class="fc-row"><strong>Regulatory basis:</strong> FDI Act §29; 12 CFR Part 337.6</div>
+      <div class="fc-row"><strong>Includes:</strong> Deposits accepted through a deposit broker, including listing service deposits and pass-through custodial accounts</div>
+      <div class="fc-row"><strong>Excludes:</strong> Reciprocal brokered deposits accepted under primary purpose exception (PPE)</div>
+      <div class="fc-row"><strong>Range:</strong> Non-negative, thousands USD</div>
+    </div>
+    <div class="fc-mid">
+      <div class="fc-arrow">⇄</div>
+      <span class="gap def">Definition</span>
+      <span class="gap cov">Coverage</span>
+      <div class="confidence-pill">
+        <span class="c-before">42</span>
+        <span class="c-arrow">→</span>
+        <span class="c-after">58</span>
+      </div>
+      <div class="fc-verdict">partial — deferred to LoB</div>
+    </div>
+    <div class="fc-side">
+      <div class="fc-src">System of Record · CoreBanking_Deposits</div>
+      <div class="fc-code">deposits WHERE channel_code = 'BROKER'</div>
+      <div class="fc-name">Deposits originated via broker channel</div>
+      <div class="fc-row"><strong>Basis:</strong> Product origination channel flag set at account opening</div>
+      <div class="fc-row"><strong>Coverage:</strong> Captures direct broker-introduced accounts only. Does not capture listing service accounts (classified as 'INTERNET'), pass-through custodial accounts (classified as 'CUSTODY'), or PPE-eligible reciprocal deposits.</div>
+      <div class="fc-row"><strong>Gap:</strong> Channel flag does not map to FDI Act §29 definition — regulatory classification requires legal analysis, not origination data</div>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Steward note:</strong> "COVERAGE gap confirmed and escalated to Retail Banking LoB. channel_code = 'BROKER' captures approximately 70% of MDRM brokered volume based on last quarter's manual reconciliation. Listing service and custody accounts require separate identification. PPE determination requires legal sign-off. Deferring to LoB for remediation plan."
+  </div>
+
+  <h3>Example 3 — RCON0352: Total Savings Deposits</h3>
+  <div class="field-compare">
+    <div class="fc-side">
+      <div class="fc-src">MDRM · RC-E</div>
+      <div class="fc-code">RCON0352</div>
+      <div class="fc-name">Total savings deposits (non-transaction)</div>
+      <div class="fc-row"><strong>Type:</strong> <span class="ftype lift">AS IS Lift</span> candidate</div>
+      <div class="fc-row"><strong>Includes:</strong> Statement savings, passbook savings, money market deposit accounts (MMDAs)</div>
+      <div class="fc-row"><strong>Excludes:</strong> Transaction accounts (NOW, ATS), time deposits</div>
+      <div class="fc-row"><strong>Boundary:</strong> MMDA accounts limited to 6 convenient withdrawals/month per Reg D (pre-April 2020)</div>
+    </div>
+    <div class="fc-mid">
+      <div class="fc-arrow">⇄</div>
+      <span class="gap none">No Gap</span>
+      <div class="confidence-pill">
+        <span class="c-after">94</span>
+      </div>
+      <div class="fc-verdict">aligned — AS IS lift</div>
+    </div>
+    <div class="fc-side">
+      <div class="fc-src">System of Record · CoreBanking_Savings</div>
+      <div class="fc-code">mmda_eod_balance + savings_eod_balance</div>
+      <div class="fc-name">End-of-day MMDA + savings account balances</div>
+      <div class="fc-row"><strong>Coverage:</strong> Statement savings (product_type = 'SAV'), MMDA (product_type = 'MMDA')</div>
+      <div class="fc-row"><strong>Excludes:</strong> NOW accounts (separately classified), time deposits (CD system)</div>
+      <div class="fc-row"><strong>Unit:</strong> Requires ÷ 1,000 for MDRM reporting</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 5. SOLUTION ARCHITECTURE ── -->
+<section>
+  <h2>5. Solution Architecture</h2>
+
+  <p>The solution is a three-phase alignment management system. The LLM is a reasoning component inside a human governance workflow — not a document retrieval system or a chatbot over regulatory PDFs.</p>
+
+  <h3>Why structured context, not document RAG</h3>
+  <p>MDRM field definitions are structured data: a code, a definition, a formula, a set of boundary conditions, a unit. Embedding them as prose and retrieving by similarity loses exactly the structure that makes alignment reasoning possible. An LLM given two structured field records side by side — one MDRM, one SoR — reasons significantly better than one searching a large document for relevant passages.</p>
+  <p>This is the core context engineering thesis: the structure of the context determines the quality of LLM reasoning. A 300-character structured field record beats a 50-page PDF extract.</p>
+
+  <div class="phase-flow">
+    <div class="phase-block">
+      <div class="phase-num">Phase 1</div>
+      <div class="phase-title">Metadata Alignment</div>
+      <div class="phase-desc">MDRM field vs. SoR candidate — LLM assesses gap type and confidence across 4 dimensions. Steward accepts, modifies, or defers.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num">Phase 2</div>
+      <div class="phase-title">DQ Rule Evaluation</div>
+      <div class="phase-desc">Agreed alignment records translated into executable data quality rules. Rules run against sample data. Violations surfaced with MDRM field context.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num">Output</div>
+      <div class="phase-title">Baseline Data Model</div>
+      <div class="phase-desc">Formal mapping specification for the domain. MDRM field → SoR source → transform → agreed by → confidence. The governed CDM for regulatory reporting.</div>
+    </div>
+  </div>
+
+  <h3>Confidence score — dual feedback loop</h3>
+  <p>Confidence is not a static metric. It is earned through two inputs:</p>
+  <ul style="padding-left:1.4rem; margin-bottom:.9rem;">
+    <li style="margin-bottom:.4rem;"><strong>LLM initial assessment:</strong> 0–100 based on bilateral comparison of field definitions, formulas, and boundary conditions</li>
+    <li style="margin-bottom:.4rem;"><strong>Human steward feedback:</strong> When a steward accepts with no modification, confidence is locked. When they modify with a note, the note is re-fed to the LLM which re-assesses and updates the score. When they defer, confidence drops to 0 and the reason is stored.</li>
+  </ul>
+  <p>The score accumulates provenance: who decided, when, with what note. A confidence of 87 with a steward note is a stronger signal than a confidence of 94 with no human review.</p>
+</section>
+
+<!-- ── 6. PHASE 1: METADATA ALIGNMENT ── -->
+<section>
+  <h2>6. Phase 1 — Metadata Alignment Workflow</h2>
+
+  <p>The LLM receives two structured records simultaneously — the MDRM field specification and the SoR field metadata. No retrieval, no search, no tool calls for schema discovery. The context IS the question.</p>
+
+  <pre><span class="comment"># Bilateral context prompt (simplified)</span>
+
+MDRM Field: RCON2200 — Total deposits in domestic offices
+  Definition : Deposits of individuals, partnerships, corporations...
+  Calculation: Sum of RC-E items 1 through 7, domestic offices column
+  Boundary   : Excludes accrued interest. Excludes foreign office deposits.
+               Reciprocal deposits excluded per FDIA Section 29.
+  Range      : Non-negative integer, thousands USD
+
+SoR Field: dda_eod_balance + mmda_eod_balance + cd_eod_balance
+  Description: End-of-day ledger balance, DDA + MMDA + CD sub-systems
+  Unit       : Full USD (not thousands)
+  Includes   : Principal + accrued interest per accounting sub-ledger
+
+Assess on: definition match, calculation match, boundary match, range match.
+Return   : gap_type, plain-English description for a data steward, confidence 0–100.</pre>
+
+  <p>The steward CLI presents one field at a time, shows the LLM assessment, and records the decision. The confidence delta is visible in real time.</p>
+
+  <table>
+    <thead>
+      <tr><th>MDRM Code</th><th>Field Name</th><th>Field Type</th><th>Gap Type</th><th>Confidence</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>RCON2200</code></td><td>Total deposits, domestic</td><td><span class="ftype computed">Computed</span></td><td><span class="gap bnd">Boundary</span> <span class="gap rng">Range</span></td><td>87</td><td>Agreed</td></tr>
+      <tr><td><code>RCON2210</code></td><td>Noninterest-bearing demand deposits</td><td><span class="ftype lift">Lift</span></td><td><span class="gap calc">Calculation</span></td><td>74</td><td>Agreed</td></tr>
+      <tr><td><code>RCON3187</code></td><td>Interest-bearing transaction accounts</td><td><span class="ftype lift">Lift</span></td><td><span class="gap def">Definition</span></td><td>81</td><td>Modified</td></tr>
+      <tr><td><code>RCON0352</code></td><td>Total savings deposits</td><td><span class="ftype lift">Lift</span></td><td><span class="gap none">No Gap</span></td><td>94</td><td>Agreed</td></tr>
+      <tr><td><code>RCON2604</code></td><td>Time deposits ≥ $100K</td><td><span class="ftype computed">Computed</span></td><td><span class="gap calc">Calculation</span></td><td>69</td><td>Modified</td></tr>
+      <tr><td><code>RCFD2365</code></td><td>Total brokered deposits</td><td><span class="ftype computed">Computed</span></td><td><span class="gap def">Definition</span> <span class="gap cov">Coverage</span></td><td>58</td><td>Deferred</td></tr>
+      <tr><td><code>RCON6835</code></td><td>Retail sweep accounts</td><td><span class="ftype derived">Derived</span></td><td><span class="gap cov">Coverage</span></td><td>45</td><td>Deferred</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── 7. PHASE 2: DQ RULE EVALUATION ── -->
+<section>
+  <h2>7. Phase 2 — Data Quality Rule Evaluation</h2>
+
+  <p>Once an alignment record is agreed, it implies a testable data quality rule. The system derives DQ rules automatically from the agreed alignment records and executes them against a sample deposit dataset.</p>
+
+  <table>
+    <thead>
+      <tr><th>Alignment record</th><th>Gap agreed</th><th>DQ rule derived</th><th>Violations in sample data</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>RCON2200</code></td>
+        <td><span class="gap bnd">Boundary</span> — accrued interest included in SoR balance</td>
+        <td><code>accrued_interest_balance</code> must be separately identifiable and non-null for all deposit accounts</td>
+        <td>7 / 30 accounts — accrued interest rolled into balance with no separate field</td>
+      </tr>
+      <tr>
+        <td><code>RCON2200</code></td>
+        <td><span class="gap rng">Range</span> — balance in full USD, not thousands</td>
+        <td>All balance fields must be divisible by 1,000 or have explicit unit metadata = 'USD_FULL'</td>
+        <td>All 30 accounts — unit metadata absent; transform required at reporting layer</td>
+      </tr>
+      <tr>
+        <td><code>RCON2210</code></td>
+        <td><span class="gap calc">Calculation</span> — noninterest-bearing filter may miss near-zero rate accounts</td>
+        <td><code>interest_rate = 0</code> OR <code>account_type = 'DDA_NIB'</code> must cover all noninterest-bearing accounts without overlap</td>
+        <td>3 / 30 accounts — rate = 0.001% (rounding artefact), not flagged as noninterest-bearing</td>
+      </tr>
+      <tr>
+        <td><code>RCFD2365</code></td>
+        <td><span class="gap cov">Coverage</span> — brokered flag incomplete</td>
+        <td><code>brokered_flag</code> must be non-null for 100% of deposit accounts per 12 CFR Part 337</td>
+        <td>14 / 30 accounts — brokered_flag is null (field not populated at account opening)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Regulatory context in violations:</strong> Each DQ violation is surfaced with its MDRM field, the specific boundary condition or calculation rule it violates, and the regulatory citation. A data steward can take this directly into an issue resolution conversation with the LoB — not a generic "field is null" finding, but "RCFD2365 requires this field per FDI Act §29 and 12 CFR Part 337.6."
+  </div>
+</section>
+
+<!-- ── 8. BASELINE DATA MODEL ── -->
+<section>
+  <h2>8. Output — Baseline Data Model</h2>
+
+  <p>The Baseline Data Model (BDM) is the positive specification — not what is wrong, but what has been formally agreed to be correct. It is generated automatically from the alignment store once the stewardship session is complete.</p>
+
+  <p>Each entry in the BDM answers: for this MDRM field, what is the agreed SoR source, what transformation is required, who agreed to it, and what is the residual confidence?</p>
+
+  <pre><span class="comment"># Baseline Data Model entry — RCON2200</span>
+
+RCON2200 — Total deposits in domestic offices
+  SoR source    : dda_eod_balance + mmda_eod_balance + cd_eod_balance
+                  (CoreBanking_DDA + CoreBanking_MMDA + CoreBanking_CD)
+  Transform     : subtract accrued_interest_balance from each component;
+                  sum components; divide by 1,000 (USD → thousands)
+  Exclusions    : exclude accounts where office_type = 'FOREIGN';
+                  exclude accounts in reciprocal_deposit_register
+  Field type    : Computed
+  Confidence    : 87
+  Agreed by     : [Data Steward]  2026-11-27
+  Note          : Accrued interest confirmed as BOUNDARY gap.
+                  Reciprocal deposit exclusion is manual — no SoR flag.
+                  Escalated to Retail Banking for DDA system enhancement.
+  Status        : Agreed</pre>
+
+  <p>The BDM is the governing document for the deposits domain. Any subsequent report that uses deposit data — RC-E, FR Y-9C Schedule HC, DFAST — refers to this baseline. Changes to either the MDRM definition or the SoR field metadata trigger a re-alignment cycle, not a full restart.</p>
+
+  <div class="outcome-grid">
+    <div class="outcome-card">
+      <div class="oc-title">Baselined Data Model</div>
+      <div class="oc-desc">Formal mapping specification for the deposit domain. MDRM field → SoR source → transform → agreed owner. Reusable across all reports that reference deposit data.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="oc-title">Gap Remediation Register</div>
+      <div class="oc-desc">All identified gaps with gap type, description, severity, and resolution status. Deferred gaps flagged for LoB negotiation with regulatory citation and business impact.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="oc-title">DQ Rule Library</div>
+      <div class="oc-desc">Executable data quality rules derived from agreed alignment records. Runs against actual data to surface violations with MDRM field context. Feeds the DQ issue resolution process earlier in the reporting lifecycle.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 9. DEMO RUN ── -->
+<section>
+  <h2>9. Demo Run</h2>
+
+  <pre><span class="comment"># Step 1 — LLM assesses all MDRM ↔ SoR field pairs</span>
+<span class="cmd">python code/assess.py</span>
+<span class="comment"># Loads mdrm_rc_e.json + sor_core_banking.json
+# Runs bilateral LLM assessment on 12 field pairs
+# Writes pending alignment records to alignment.db</span>
+
+<span class="comment"># Step 2 — Data steward reviews: accept / modify (with note) / defer</span>
+<span class="cmd">python code/steward.py</span>
+<span class="comment"># Interactive CLI — one field at a time
+# Steward note re-fed to LLM → confidence updates visibly
+# Decisions written to alignment.db with provenance</span>
+
+<span class="comment"># Step 3 — DQ rules derived from agreed mappings, run against sample data</span>
+<span class="cmd">python code/dq_rules.py</span>
+<span class="comment"># Reads agreed/modified records from alignment.db
+# Derives executable DQ rules via LLM
+# Runs rules against dummy_deposits.json (30 synthetic accounts)
+# Surfaces violations with MDRM field + regulatory citation</span>
+
+<span class="comment"># Step 4 — Baseline data model generated from agreed records</span>
+<span class="cmd">python code/baseline.py</span>
+<span class="comment"># Reads all agreed/modified alignment records
+# Generates formal BDM specification per field</span>
+
+<span class="comment"># Step 5 — All HTML reports generated</span>
+<span class="cmd">python code/report.py</span>
+<span class="comment"># Outputs: gap-report.html · dq-violations.html · baseline-data-model.html</span></pre>
+</section>
+
+<!-- ── 10. GLOSSARY ── -->
+<section>
+  <h2>10. Key Concepts</h2>
+
+  <table>
+    <thead>
+      <tr><th>Term</th><th>Definition</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>MDRM</strong></td><td>Micro Data Reference Manual — the Fed's authoritative field dictionary for all US regulatory reports. Each field has a unique 8-character code, definition, formula, boundary conditions, and reporting unit.</td></tr>
+      <tr><td><strong>RC-E</strong></td><td>Schedule RC-E (Deposit Liabilities) of the Call Report (FFIEC 031/041). Filed quarterly. Covers all deposit types in domestic offices.</td></tr>
+      <tr><td><strong>SoR</strong></td><td>System of Record — the bank's authoritative operational source for a data domain. For deposits: the core banking DDA system, MMDA platform, and CD platform.</td></tr>
+      <tr><td><strong>Sub-G/L</strong></td><td>Sub-General Ledger — the sub-ledger systems that feed the bank's general ledger. Each SoR typically posts to a sub-G/L which rolls into the G/L and ultimately the balance sheet.</td></tr>
+      <tr><td><strong>AS IS Lift</strong></td><td>An MDRM field that maps directly to a SoR field with no transformation. Verification is definitional only.</td></tr>
+      <tr><td><strong>Computed field</strong></td><td>An MDRM field derived from one or more SoR fields using a specified formula. Gaps arise in the formula, the boundary conditions, or the existence of required SoR components.</td></tr>
+      <tr><td><strong>Derived field</strong></td><td>An MDRM field that is a sum or subtotal of other MDRM fields. No direct SoR source; value flows from its components.</td></tr>
+      <tr><td><strong>Boundary condition</strong></td><td>A regulatory inclusion or exclusion rule attached to an MDRM field. Example: "excludes accrued but uncollected interest." SoR systems typically do not implement these rules — they are reporting-layer logic.</td></tr>
+      <tr><td><strong>Confidence score</strong></td><td>A 0–100 score representing the assessed alignment quality between an MDRM field and its SoR candidate. Set initially by the LLM; updated when a data steward adds a note. Carries provenance.</td></tr>
+      <tr><td><strong>Baseline Data Model (BDM)</strong></td><td>The formal, governance-approved mapping specification for a data domain. MDRM field → SoR source → transform → agreed owner → confidence. The governed CDM for regulatory reporting purposes.</td></tr>
+      <tr><td><strong>DQ rule</strong></td><td>A testable data quality assertion derived from an agreed alignment record. Runs against actual data to surface violations with regulatory context.</td></tr>
+      <tr><td><strong>FSLDM</strong></td><td>Financial Services Logical Data Model (Teradata). An industry canonical CDM for banking. Can serve as the SoR baseline where a bank-specific CDM does not exist.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div><!-- /wrapper -->
+</body>
+</html>

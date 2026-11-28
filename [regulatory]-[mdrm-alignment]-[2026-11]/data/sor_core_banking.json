@@ -1,0 +1,201 @@
+[
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_eod_balance",
+    "description": "End-of-day ledger balance for demand deposit accounts. Reflects principal plus accrued interest as posted by the accounting sub-ledger. Updated nightly after close-of-business processing.",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Daily EOD",
+    "nullable": false,
+    "notes": "Balance includes accrued interest per accounting policy. No separate principal-only balance field exists in this system."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_accrued_interest",
+    "description": "Accrued but uncollected interest on DDA accounts as of end of day. Only populated for interest-bearing DDA accounts (NOW, ATS, IOLTA). Null for noninterest-bearing DDA accounts.",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Daily EOD",
+    "nullable": true,
+    "notes": "Null for account_type = DDA (noninterest-bearing). Populated for NOW and ATS only."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_account_type",
+    "description": "Account type classification assigned at account opening. Determines product features and regulatory treatment.",
+    "data_type": "VARCHAR(10)",
+    "unit": "Code",
+    "update_frequency": "Static (set at opening, changed only by account type conversion)",
+    "nullable": false,
+    "valid_values": ["DDA", "NOW", "ATS", "IOLTA"],
+    "notes": "DDA = noninterest-bearing demand deposit. NOW = negotiable order of withdrawal. ATS = automatic transfer service. IOLTA = interest on lawyers trust account."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_interest_rate",
+    "description": "Current annual interest rate applicable to the account. Stored as a decimal (0.0 = 0%, 0.0001 = 0.01%). Set to 0.0 for noninterest-bearing DDA accounts. Some legacy accounts carry a nominal rate of 0.001 due to a 2019 system migration rounding artefact.",
+    "data_type": "DECIMAL(8,6)",
+    "unit": "Decimal rate",
+    "update_frequency": "On rate change",
+    "nullable": false,
+    "notes": "Warning: 47 accounts carry interest_rate = 0.001 due to 2019 migration rounding. These are functionally noninterest-bearing but technically not zero-rate."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_brokered_channel",
+    "description": "Origination channel flag set at account opening. Indicates whether the deposit was sourced through a deposit broker or placement network.",
+    "data_type": "VARCHAR(20)",
+    "unit": "Code",
+    "update_frequency": "Static (set at opening)",
+    "nullable": true,
+    "valid_values": ["DIRECT", "BROKER", "LISTING_SVC", "RECIPROCAL", "CUSTODY"],
+    "notes": "Null for accounts opened before 2018 when the field was introduced. Null does not imply non-brokered — historical accounts require manual review. LISTING_SVC and RECIPROCAL accounts may qualify for FDIC primary purpose exception."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_office_type",
+    "description": "Classification of the booking office for the deposit.",
+    "data_type": "VARCHAR(10)",
+    "unit": "Code",
+    "update_frequency": "Static",
+    "nullable": false,
+    "valid_values": ["DOMESTIC", "FOREIGN", "IBF"],
+    "notes": "IBF = International Banking Facility. MDRM RC-E covers domestic offices only. Foreign and IBF accounts must be excluded from RC-E but included in RCFD-prefixed fields."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_customer_segment",
+    "description": "Customer classification used for product pricing and risk segmentation.",
+    "data_type": "VARCHAR(20)",
+    "unit": "Code",
+    "update_frequency": "On relationship review (quarterly)",
+    "nullable": false,
+    "valid_values": ["RETAIL", "COMMERCIAL", "INSTITUTIONAL", "GOVERNMENT", "FI"],
+    "notes": "FI = Financial Institution. No direct MDRM mapping — MDRM does not differentiate by customer segment in RC-E totals."
+  },
+  {
+    "system": "CoreBanking_DDA",
+    "field_name": "dda_sweep_arrangement",
+    "description": "Indicates whether the account participates in a retail sweep program where balances are periodically moved to a savings account for reserve requirement purposes.",
+    "data_type": "CHAR(1)",
+    "unit": "Flag",
+    "update_frequency": "On arrangement change",
+    "nullable": true,
+    "valid_values": ["Y", "N"],
+    "notes": "Null for accounts where sweep status was not recorded at opening. Only covers retail sweep (DDA-to-MMDA). Corporate sweep programs are tracked separately in Treasury Management system, not in CoreBanking_DDA."
+  },
+  {
+    "system": "CoreBanking_MMDA",
+    "field_name": "mmda_eod_balance",
+    "description": "End-of-day ledger balance for money market deposit accounts and statement savings accounts. Includes principal plus accrued interest.",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Daily EOD",
+    "nullable": false,
+    "notes": "Includes accrued interest in balance per accounting policy. Same limitation as dda_eod_balance."
+  },
+  {
+    "system": "CoreBanking_MMDA",
+    "field_name": "mmda_product_type",
+    "description": "Product classification for the savings account.",
+    "data_type": "VARCHAR(20)",
+    "unit": "Code",
+    "update_frequency": "Static",
+    "nullable": false,
+    "valid_values": ["MMDA", "STATEMENT_SAV", "PASSBOOK_SAV"],
+    "notes": "All three types are classified as savings deposits (nontransaction) for MDRM purposes."
+  },
+  {
+    "system": "CoreBanking_MMDA",
+    "field_name": "mmda_monthly_withdrawals",
+    "description": "Count of convenient withdrawals and transfers made from the account in the current calendar month. Used for Regulation D monitoring.",
+    "data_type": "INTEGER",
+    "unit": "Count",
+    "update_frequency": "Real-time (on each transaction)",
+    "nullable": false,
+    "notes": "Reg D limit was 6 per month prior to April 2020. After Fed eliminated Reg D limits, this field is still maintained for internal risk monitoring. Accounts exceeding 6 withdrawals in a month may be flagged for reclassification to transaction accounts under internal policy."
+  },
+  {
+    "system": "CoreBanking_MMDA",
+    "field_name": "mmda_accrued_interest",
+    "description": "Accrued but uncollected interest on MMDA and savings accounts as of end of day.",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Daily EOD",
+    "nullable": false,
+    "notes": "Unlike dda_accrued_interest, this field is never null — all MMDA and savings accounts bear interest."
+  },
+  {
+    "system": "CoreBanking_MMDA",
+    "field_name": "mmda_maturity_flag",
+    "description": "Indicates whether the account has a fixed maturity date. Savings deposits should always be N; Y indicates possible misclassification or a special-purpose savings product.",
+    "data_type": "CHAR(1)",
+    "unit": "Flag",
+    "update_frequency": "Static",
+    "nullable": false,
+    "valid_values": ["Y", "N"],
+    "notes": "Accounts with maturity_flag = Y should be investigated — they may be time deposits misbooked in the savings system."
+  },
+  {
+    "system": "CoreBanking_CD",
+    "field_name": "cd_eod_balance",
+    "description": "End-of-day principal balance for certificate of deposit accounts. Excludes accrued interest (unlike DDA and MMDA systems, CD system stores principal separately).",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Daily EOD",
+    "nullable": false,
+    "notes": "CD system is the only SoR that correctly separates principal from accrued interest. Principal balance only."
+  },
+  {
+    "system": "CoreBanking_CD",
+    "field_name": "cd_face_amount",
+    "description": "Original face amount (principal) of the certificate of deposit at the time of opening. Determines the denomination classification ($100K threshold) for MDRM reporting.",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Static (set at opening)",
+    "nullable": false,
+    "notes": "This is the definitive field for MDRM denomination classification, not cd_eod_balance."
+  },
+  {
+    "system": "CoreBanking_CD",
+    "field_name": "cd_maturity_date",
+    "description": "Scheduled maturity date of the certificate of deposit.",
+    "data_type": "DATE",
+    "unit": "YYYY-MM-DD",
+    "update_frequency": "Static (set at opening, updated only on rollover)",
+    "nullable": false,
+    "notes": "Auto-rollover CDs update maturity_date on each rollover. For reporting purposes, use the current maturity_date, not the original."
+  },
+  {
+    "system": "CoreBanking_CD",
+    "field_name": "cd_denomination",
+    "description": "Denomination category derived from cd_face_amount at account opening. RETAIL for face amount < $100,000; JUMBO for face amount >= $100,000.",
+    "data_type": "VARCHAR(10)",
+    "unit": "Code",
+    "update_frequency": "Static (derived at opening)",
+    "nullable": false,
+    "valid_values": ["RETAIL", "JUMBO"],
+    "notes": "Derived field. Maintained separately to avoid recalculation. Aligns with MDRM RC-E items 5.a and 5.b split."
+  },
+  {
+    "system": "CoreBanking_CD",
+    "field_name": "cd_source_channel",
+    "description": "Origination source for the certificate of deposit. Indicates whether the CD was placed directly by the customer or through an intermediary.",
+    "data_type": "VARCHAR(20)",
+    "unit": "Code",
+    "update_frequency": "Static (set at opening)",
+    "nullable": true,
+    "valid_values": ["DIRECT", "BROKER_DIRECT", "LISTING_SERVICE", "RECIPROCAL_NETWORK"],
+    "notes": "Null for CDs opened before 2018. Null does not imply non-brokered. BROKER_DIRECT and LISTING_SERVICE CDs require FDIC brokered deposit analysis. RECIPROCAL_NETWORK CDs may qualify for PPE under 12 CFR 337.6."
+  },
+  {
+    "system": "CoreBanking_CD",
+    "field_name": "cd_accrued_interest",
+    "description": "Accrued but uncollected interest on CD accounts as of end of day. Stored separately from principal balance.",
+    "data_type": "DECIMAL(18,2)",
+    "unit": "Full USD",
+    "update_frequency": "Daily EOD",
+    "nullable": false,
+    "notes": "Unlike DDA and MMDA systems, CD system correctly stores accrued interest separately from principal. This is the reference design for how the other systems should ideally work."
+  }
+]
