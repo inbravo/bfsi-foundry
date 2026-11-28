@@ -37,7 +37,7 @@ from model import GapType, HumanStatus
 log = logging.getLogger("bfsi.regulatory.report")
 
 DB_PATH = ROOT / "alignment.db"
-HTML_DIR = ROOT / "html"
+HTML_DIR = ROOT / "doc"
 MDRM_PATH = ROOT / "data" / "mdrm_rc_e.json"
 VIOLATIONS_PATH = ROOT / "data" / "dq_violations.json"
 BASELINE_PATH = ROOT / "data" / "baseline.json"
